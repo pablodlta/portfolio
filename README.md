@@ -8,7 +8,7 @@
 
 ## 🌟 Executive Summary & Engineering Architecture
 
-This repository contains the production web portfolio of **Pablo de la Torre Aragón**, engineered according to high-standard Hardware Product Design and Design Technologist hiring criteria (e.g., Google Hardware / Nest / Pixel).
+This repository contains the production web portfolio of **Pablo de la Torre Aragón**, engineered for Industrial / Hardware Product Design and Computational CAD / KBE engineering roles.
 
 The portfolio presents end-to-end hardware deliverables: parametric 3D CAD surfaces, exploded electro-mechanical assemblies, 2D technical orthographics (ISO / DIN standards), Color Material Finish (CMF) matrices, Ashby material selection charts, physical FDM functional prototypes, and interactive 3D WebGL assets.
 
@@ -16,11 +16,11 @@ The portfolio presents end-to-end hardware deliverables: parametric 3D CAD surfa
 
 ## 🚀 Key Highlights & Projects
 
-### 1. Automated CAD Synthesis via KBE & Local LLM (Bachelor's Thesis, 2026–Present)
+### 1. ParametriGraph: Formal CAD Compiler, IR & Spatial Comparator (Bachelor's Thesis, 2026–Present)
 * **Academic Affiliation:** Bachelor's Thesis (TFG) & Curricular Practices (12 ECTS) at **GOAL Lab** ([TIC-259](https://tic259.uca.es/)), Escuela Superior de Ingeniería (ESI), Universidad de Cádiz.
-* **Tooling:** SolidWorks COM API (`win32com`), Python 3.12, Model Context Protocol (MCP), Local LLM (Ollama / DeepSeek).
-* **Architecture:** Translates mechanical design intent in natural language into strictly validated JSON AST schemas, enforces ISO clearance/draft rules via an MCP server, and generates native parametric SolidWorks parts with editable FeatureManager history trees.
-* **Validation:** Sub-3.2s inference and 100% rebuildable parametric topology.
+* **Repositories:** [`pablodlta/parametrigraph-core`](https://github.com/pablodlta/parametrigraph-core) & [`pablodlta/parametrigraph-correccion`](https://github.com/pablodlta/parametrigraph-correccion) (GNU AGPLv3, derived from `eyfel/mcp-server-solidworks`).
+* **Architecture:** Formalized a declarative **Feature Graph IR (`0.7.2-draft`, 36 node types)** as a two-pass L-attributed grammar (`ir_schema.validate`) guaranteeing zero SolidWorks COM execution calls on invalid IR, backed by a pure-Python deterministic compiler/extractor (`pycompiler`), an isolated **C# .NET 4.8 STA COM host** with document-quarantine protection, an MCP adapter, and a descriptive spatial comparator (`CE-ESPACIAL-1`, $\delta = 10\,\mu\text{m}$).
+* **Validation (Dec 2026):** **4,400+ automated tests** (`2,589` Core pytest + `404` C# STA + `1,408` Corrección pytest), **87/87** SolidWorks corpus snapshot v3.0 extractions, **54/68** end-to-end CAD rebuilds (**39/53** B-Rep topology & centroid verified $\le 10\,\mu\text{m}$), **1,506/1,506** IR citation mutations rejected, and **0/192,810** undetected MPC mutations. Springer LNCS manuscript in preparation.
 
 ### 2. Koky: Luxury Pet Care Dispenser (May 2025)
 * **Tooling & Process:** SolidWorks Surfacing, Deep Drawing, Impact Extrusion, CNC Turning, FDM Functional Prototyping.

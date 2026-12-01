@@ -6,10 +6,39 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Portfolio of Pablo de la Torre, Industrial Design and Product Development Engineering Student specializing in Automated CAD via AI, KBE, and MCP.">
+  <meta name="description" content="Portfolio of Pablo de la Torre Aragón — Industrial Design & Product Development Engineering student specializing in Hardware DFM, LCA, and ParametriGraph (Formal CAD Compilation & AI/KBE).">
   <meta name="author" content="Pablo de la Torre Aragón">
   <meta name="theme-color" content="#f8fafc">
-  <title>Pablo de la Torre | Industrial Design & Product Development Engineering Student</title>
+  <title>Pablo de la Torre Aragón | Industrial Design, Hardware DFM &amp; Automated CAD (ParametriGraph)</title>
+
+  <!-- Open Graph / Social Sharing Metadata -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pablo de la Torre Aragón | Industrial Design &amp; Automated CAD (ParametriGraph)">
+  <meta property="og:description" content="Hardware Product Design, DFM/LCA, CE Compliance &amp; ParametriGraph: formal CAD IR compiler and spatial B-Rep comparator for SolidWorks.">
+  <meta property="og:url" content="https://pablodlta.github.io/portfolio/">
+  <meta property="og:image" content="https://pablodlta.github.io/portfolio/assets/img/koky-render-main.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pablo de la Torre Aragón | Hardware Product Design &amp; ParametriGraph">
+  <meta name="twitter:description" content="Industrial Design &amp; Product Development Engineering Portfolio: Hardware DFM, LCA &amp; ParametriGraph CAD Automation.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pablo de la Torre Aragón",
+    "url": "https://pablodlta.github.io/portfolio/",
+    "email": "mailto:pablodelatorrearagon@gmail.com",
+    "jobTitle": "Industrial Design & Product Development Engineering Student",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidad de Cádiz — Escuela Superior de Ingeniería (ESI)"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/pablodlta/",
+      "https://github.com/pablodlta"
+    ]
+  }
+  </script>
 
   <!-- Preload fonts to mitigate FOIT/FOUT -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,8 +46,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 
-  <!-- Production AOT CSS -->
+  <!-- Production AOT CSS + Enhancements -->
   <link rel="stylesheet" href="assets/css/dist.min.css">
+  <link rel="stylesheet" href="assets/css/enhancements.css">
 
   <!-- Google Model Viewer for Interactive 3D WebGL inspection -->
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
@@ -42,24 +72,48 @@
   </a>
 
   <!-- Global Sticky Navigation Bar -->
-  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-slate-200 shadow-sm transition-colors">
+  <header id="top" class="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-slate-200 shadow-sm transition-colors">
     <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
       <a href="#top" class="font-bold tracking-tight text-slate-900 hover:text-blue-700 transition-colors inline-flex items-center gap-2">
         <span class="w-3 h-3 rounded-full bg-slate-900 inline-block"></span>
         <span>Pablo de la Torre</span>
-        <span class="hidden sm:inline text-xs font-mono font-normal text-slate-600 border-l border-slate-300 pl-2 ml-1">Industrial Design & Product Development Engineering Student</span>
+        <span class="hidden sm:inline text-xs font-mono font-normal text-slate-600 border-l border-slate-300 pl-2 ml-1">Industrial Design &amp; Automated CAD Engineering</span>
       </a>
 
       <nav aria-label="Main Navigation" class="hidden sm:flex items-center space-x-7 text-sm font-semibold text-slate-700">
         <a href="#projects" class="hover:text-slate-950 transition-colors py-2">Case Studies</a>
-        <a href="#research" class="hover:text-slate-950 transition-colors py-2">CAD AI Synthesis</a>
+        <a href="#research" class="hover:text-slate-950 transition-colors py-2">ParametriGraph</a>
         <a href="#skills" class="hover:text-slate-950 transition-colors py-2">Technical Proficiencies</a>
         <a href="#about" class="hover:text-slate-950 transition-colors py-2">Background</a>
+        <a href="assets/Pablo_de_la_Torre_CV.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 transition-colors py-2 font-mono text-xs">CV (PDF)</a>
         <a href="mailto:pablodelatorrearagon@gmail.com" class="text-blue-700 hover:text-blue-900 font-semibold px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 transition-colors">
           Contact
         </a>
       </nav>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="mobile-menu-btn"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Open navigation menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
     </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <div class="mobile-nav-list">
+        <a href="#projects" class="mobile-nav-link">Case Studies</a>
+        <a href="#research" class="mobile-nav-link">ParametriGraph (CAD Compiler &amp; IR)</a>
+        <a href="#skills" class="mobile-nav-link">Technical Proficiencies</a>
+        <a href="#about" class="mobile-nav-link">Background &amp; Lab Appointments</a>
+        <a href="assets/Pablo_de_la_Torre_CV.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">Download CV (PDF)</a>
+        <a href="mailto:pablodelatorrearagon@gmail.com" class="mobile-nav-link mobile-nav-link--accent">Contact via Email</a>
+      </div>
+    </nav>
   </header>
 
   <main id="main-content">
@@ -70,28 +124,34 @@
           <!-- Recruiter 30-Second Heuristic Status Badge -->
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-blue-50 text-blue-900 border border-blue-200 mb-6 shadow-xs">
             <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse" aria-hidden="true"></span>
-            <span>Seeking Industrial Design / Hardware Product Design Roles & Internships (2026–2027)</span>
+            <span>Open to Hardware / Industrial Product Design &amp; CAD Automation / KBE Roles &amp; Internships</span>
           </div>
 
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 mb-6 leading-[1.08]">
-            Industrial Design &amp; Product Development Engineering Student specializing in Automated CAD via AI, KBE &amp; MCP.
+            Industrial Design &amp; Product Development Engineer specializing in Hardware DFM &amp; Formal CAD Automation.
           </h1>
 
           <p class="text-lg text-slate-700 mb-8 leading-relaxed max-w-2xl font-normal">
-            Final-year engineering student in <strong>B.S. in Industrial Design and Product Development Engineering</strong> (<em>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</em>) at <strong>Escuela Superior de Ingeniería (ESI), Universidad de Cádiz</strong> (graduating July 2027; prospective Master's 2027/2028). I design high-performance mechanical systems and physical consumer hardware by unifying manufacturing physics, human-centered ergonomics, and generative AI CAD synthesis.
+            Final-year engineering student in <strong>B.S. in Industrial Design and Product Development Engineering</strong> (<em>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</em>) at <strong>Escuela Superior de Ingeniería (ESI), Universidad de Cádiz</strong> (graduating July 2027; admitted to Master's 2027/2028). I engineer production hardware systems and <strong>ParametriGraph</strong>, a formal CAD compiler and spatial B-Rep verification pipeline for SolidWorks.
           </p>
 
           <!-- Touch-friendly Action Buttons (>=48px touch targets) -->
-          <div class="flex flex-wrap gap-4 items-center font-mono text-sm">
-            <a href="#projects" class="min-h-[48px] px-6 py-3 bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition-all font-sans font-semibold shadow-sm inline-flex items-center gap-2">
+          <div class="flex flex-wrap gap-3 items-center font-mono text-sm">
+            <a href="#projects" class="min-h-[48px] px-5 py-3 bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition-all font-sans font-semibold shadow-sm inline-flex items-center gap-2">
               <span>Explore Case Studies</span>
               <span aria-hidden="true">&darr;</span>
             </a>
-            <a href="https://www.linkedin.com/in/pablodlta/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-5 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
+            <a href="assets/Pablo_de_la_Torre_CV.pdf" target="_blank" rel="noopener noreferrer" class="cv-cta-btn font-sans text-sm shadow-xs">
+              <span>Download CV (PDF)</span>
+            </a>
+            <a href="https://www.linkedin.com/in/pablodlta/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-4 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
               <svg class="w-4 h-4 fill-current text-blue-700" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
               <span>LinkedIn</span>
             </a>
-            <a href="mailto:pablodelatorrearagon@gmail.com" class="min-h-[48px] px-5 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
+            <a href="https://github.com/pablodlta" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-4 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
+              <span>GitHub</span>
+            </a>
+            <a href="mailto:pablodelatorrearagon@gmail.com" class="min-h-[48px] px-4 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
               <svg class="w-4 h-4 fill-none stroke-current stroke-2 text-slate-700" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
               <span>Email</span>
             </a>
@@ -112,8 +172,8 @@
 
             <div class="space-y-4 text-xs font-mono">
               <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-                <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-semibold">Core Specialization</span>
-                <span class="text-sm font-sans font-bold text-slate-900 mt-1 block">Automated CAD via AI, KBE &amp; MCP</span>
+                <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-semibold">Dual Specialization</span>
+                <span class="text-sm font-sans font-bold text-slate-900 mt-1 block">Hardware DFM / LCA &amp; ParametriGraph CAD IR</span>
               </div>
 
               <div class="grid grid-cols-2 gap-3 text-slate-800">
@@ -122,12 +182,12 @@
                   <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">SolidWorks / CATIA</p>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">LCA & Physics</span>
-                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">SW Sustainability</p>
+                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">DFM &amp; Regulatory</span>
+                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">CE / ISO / LCA</p>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">AI & Protocol</span>
-                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">KBE / MCP v2 / C# STA</p>
+                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">AI &amp; CAD IR</span>
+                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">ParametriGraph / MCP</p>
                 </div>
                 <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
                   <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">Languages</span>
@@ -136,8 +196,8 @@
               </div>
 
               <div class="pt-2 text-[11px] text-slate-600 flex items-center justify-between border-t border-slate-100">
-                <span>Location: Cádiz / Remote</span>
-                <span class="text-slate-700 font-semibold">EU Citizen • FR (A2) / DE (A1)</span>
+                <span>Spain / EU Remote &bull; Open to Relocation</span>
+                <span class="text-slate-700 font-semibold">EU Citizen &bull; FR (A2) / DE (A1)</span>
               </div>
             </div>
           </div>
@@ -159,62 +219,62 @@
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        <!-- ================= CARD 1: Automated CAD Synthesis (Now Fully Interactive) ================= -->
+        <!-- ================= CARD 1: ParametriGraph (Dec 2026) ================= -->
         <article id="research" class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between">
           <!-- Interactive 4-Layer Architecture Diagram Preview (High Contrast) -->
           <div class="relative w-full h-56 bg-slate-900 border-b border-slate-200 overflow-hidden flex flex-col justify-center items-center p-4">
-            <svg class="w-full h-full max-h-44 text-slate-200" viewBox="0 0 460 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="4-Layer KBE CAD Synthesis Architecture">
-              <!-- Node 1: Planner -->
-              <rect x="8" y="52" width="98" height="56" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-              <text x="57" y="73" fill="#ffffff" font-size="10" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">L1: Planner</text>
-              <text x="57" y="87" fill="#e2e8f0" font-size="7.5" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">Multi-LLM Models</text>
-              <text x="57" y="99" fill="#38bdf8" font-size="7.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Feature Graph IR</text>
+            <svg class="w-full h-full max-h-44 text-slate-200" viewBox="0 0 460 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ParametriGraph 4-Layer Formal CAD Compiler and Spatial Comparator Architecture">
+              <!-- Node 1: Feature Graph IR -->
+              <rect x="8" y="52" width="100" height="56" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="58" y="72" fill="#ffffff" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Feature Graph IR</text>
+              <text x="58" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">0.7.2-draft (36 Nodes)</text>
+              <text x="58" y="99" fill="#38bdf8" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">L-Attributed Grammar</text>
 
               <!-- Arrow 1 -->
-              <line x1="106" y1="80" x2="121" y2="80" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 2"/>
+              <line x1="108" y1="80" x2="121" y2="80" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 2"/>
               <polygon points="125,80 118,77 118,83" fill="#38bdf8"/>
 
-              <!-- Node 2: Deterministic Compiler -->
+              <!-- Node 2: pycompiler -->
               <rect x="125" y="52" width="102" height="56" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-              <text x="176" y="73" fill="#ffffff" font-size="10" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">L2: pycompiler</text>
-              <text x="176" y="87" fill="#e2e8f0" font-size="7.5" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">Pydantic / Resolver</text>
-              <text x="176" y="99" fill="#a5b4fc" font-size="7.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Zero-AI Lowering</text>
+              <text x="176" y="72" fill="#ffffff" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">pycompiler</text>
+              <text x="176" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">ir_schema + Lifter</text>
+              <text x="176" y="99" fill="#a5b4fc" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Zero COM on Invalid IR</text>
 
               <!-- Arrow 2 -->
-              <line x1="227" y1="80" x2="242" y2="80" stroke="#818cf8" stroke-width="2" stroke-dasharray="2 2"/>
-              <polygon points="246,80 239,77 239,83" fill="#818cf8"/>
+              <line x1="227" y1="80" x2="240" y2="80" stroke="#818cf8" stroke-width="2" stroke-dasharray="2 2"/>
+              <polygon points="244,80 237,77 237,83" fill="#818cf8"/>
 
               <!-- Node 3: C# STA Host -->
-              <rect x="246" y="52" width="98" height="56" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-              <text x="295" y="73" fill="#ffffff" font-size="10" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">L3: C# STA Host</text>
-              <text x="295" y="87" fill="#e2e8f0" font-size="7.5" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">.NET 4.8 / COM</text>
-              <text x="295" y="99" fill="#34d399" font-size="7.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Single-Thread Safe</text>
+              <rect x="244" y="52" width="98" height="56" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
+              <text x="293" y="72" fill="#ffffff" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">C# STA Host</text>
+              <text x="293" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">.NET 4.8 / COM</text>
+              <text x="293" y="99" fill="#34d399" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Quarantine Safety</text>
 
               <!-- Arrow 3 -->
-              <line x1="344" y1="80" x2="359" y2="80" stroke="#34d399" stroke-width="2" stroke-dasharray="2 2"/>
-              <polygon points="363,80 356,77 356,83" fill="#34d399"/>
+              <line x1="342" y1="80" x2="355" y2="80" stroke="#34d399" stroke-width="2" stroke-dasharray="2 2"/>
+              <polygon points="359,80 352,77 352,83" fill="#34d399"/>
 
-              <!-- Node 4: SolidWorks Engine -->
-              <rect x="363" y="52" width="89" height="56" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-              <text x="407" y="73" fill="#ffffff" font-size="10" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">L4: SolidWorks</text>
-              <text x="407" y="87" fill="#e2e8f0" font-size="7.5" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">Native B-Rep Solid</text>
-              <text x="407" y="99" fill="#fbbf24" font-size="7.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">compare_parts &lt;1%</text>
+              <!-- Node 4: SolidWorks + Spatial Comparator -->
+              <rect x="359" y="52" width="93" height="56" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+              <text x="405" y="72" fill="#ffffff" font-size="9" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">SW + Corrección</text>
+              <text x="405" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">B-Rep + CE-ESPACIAL-1</text>
+              <text x="405" y="99" fill="#fbbf24" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">&delta; = 10 &mu;m Verified</text>
 
               <!-- Status header badge inside SVG with high contrast -->
-              <rect x="80" y="10" width="300" height="26" rx="13" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/>
-              <text x="230" y="27" fill="#38bdf8" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">● 4-LAYER KBE CAD ENGINE &amp; INDUSTRIAL MCP</text>
+              <rect x="65" y="10" width="330" height="26" rx="13" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/>
+              <text x="230" y="27" fill="#38bdf8" font-size="9" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">● PARAMETRIGRAPH: FORMAL CAD IR &amp; SPATIAL ENGINE</text>
             </svg>
 
-            <!-- CMF / Tech floating tags -->
+            <!-- Tech floating tags -->
             <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10" aria-label="Technology Stack Tags">
               <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950/95 text-sky-300 border border-slate-700 shadow-xs font-medium">
-                C# STA COM Service
+                Feature Graph IR 0.7.2
               </span>
               <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950/95 text-emerald-300 border border-slate-700 shadow-xs font-medium">
-                MCP v2 Protocol
+                C# .NET 4.8 STA + MCP
               </span>
               <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950/95 text-amber-300 border border-slate-700 shadow-xs font-medium">
-                Multi-LLM Benchmarking
+                Springer LNCS Draft
               </span>
             </div>
           </div>
@@ -222,50 +282,59 @@
           <div class="p-6">
             <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-2">
               <span class="font-semibold text-slate-700">TFG RESEARCH &bull; GOAL LAB (TIC-259)</span>
-              <time datetime="2026-10">OCTOBER 2026</time>
+              <time datetime="2026-12">DECEMBER 2026</time>
             </div>
 
-            <h3 class="text-xl font-bold text-slate-950 mb-2">Automated CAD Synthesis via KBE &amp; Industrial MCP Engine</h3>
+            <h3 class="text-xl font-bold text-slate-950 mb-2">ParametriGraph: Formal CAD Compiler, IR &amp; Spatial Comparator</h3>
 
             <!-- 30-Second Recruiter Heuristic Badges -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-4 text-[11px] font-mono">
               <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Core Execution</span>
-                <strong>SolidWorks + C# STA Host</strong>
+                <span class="text-slate-600 block text-[10px] uppercase">Automated Suite</span>
+                <strong>4,400+ Tests Pass</strong>
               </div>
               <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Architecture</span>
-                <strong>4-Layer Decoupled KBE IR</strong>
+                <span class="text-slate-600 block text-[10px] uppercase">87-Part Corpus</span>
+                <strong>87/87 Snapshot v3.0</strong>
               </div>
               <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Validation</span>
-                <strong>158 Tests | &lt;0.02% 2D Err</strong>
+                <span class="text-slate-600 block text-[10px] uppercase">Spatial Criterion</span>
+                <strong>CE-ESPACIAL-1 (&delta;=10&mu;m)</strong>
               </div>
             </div>
 
-            <p class="text-sm text-slate-700 mb-4 leading-relaxed font-normal">
-              Autonomous Knowledge-Based Engineering (KBE) architecture decoupling LLM design reasoning from CAD kernel execution. Grounded in the open-source foundation of <a href="https://github.com/eyfel/mcp-server-solidworks" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-semibold font-mono text-xs">eyfel/mcp-server-solidworks</a>, re-engineered to resolve threading and geometric errors. Evaluates spatial intelligence, error metrics, and token budgets across multiple LLM models (ChatGPT, Claude, Qwen) while expanding toward an Industrial MCP Server Generator.
+            <p class="text-sm text-slate-700 mb-3 leading-relaxed font-normal">
+              Dual-repository CAD engineering ecosystem (<strong>Core</strong> &amp; <strong>Corrección</strong>, GNU AGPLv3, originally derived from <a href="https://github.com/eyfel/mcp-server-solidworks" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-semibold font-mono text-xs">eyfel/mcp-server-solidworks</a>). Compiles and extracts SolidWorks models via a formal <strong>Feature Graph IR (0.7.2-draft, 36 node types)</strong> governed by a two-pass L-attributed grammar (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">ir_schema.validate</code>) that guarantees zero COM calls on invalid IR, and verifies B-Rep geometry at <strong>&delta; = 10 &mu;m</strong> without deciding on volume alone.
             </p>
 
+            <div class="repo-pill-row">
+              <a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="repo-pill">
+                <span>parametrigraph-core &rarr;</span>
+              </a>
+              <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="repo-pill">
+                <span>parametrigraph-correccion &rarr;</span>
+              </a>
+            </div>
+
             <!-- Semantic Engineering Specs -->
-            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mb-4 font-mono text-center">
+            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mt-3 mb-4 font-mono text-center">
               <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">CI TEST SUITE</dt>
-                <dd class="text-sm font-bold text-slate-900">158 Tests Pass</dd>
+                <dt class="block text-[11px] font-semibold text-slate-600">AUTOMATED TESTS</dt>
+                <dd class="text-sm font-bold text-slate-900">4,400+ Pass</dd>
               </div>
               <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">2D REBUILD ERROR</dt>
-                <dd class="text-sm font-bold text-slate-900">&lt; 0.02% Vol</dd>
+                <dt class="block text-[11px] font-semibold text-slate-600">CORPUS REBUILD</dt>
+                <dd class="text-sm font-bold text-slate-900">54/68 (87 Parts)</dd>
               </div>
               <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">NEW VECTOR</dt>
-                <dd class="text-sm font-bold text-slate-900">Industrial MCP</dd>
+                <dt class="block text-[11px] font-semibold text-slate-600">MUTATION ORACLE</dt>
+                <dd class="text-sm font-bold text-slate-900">0/192,810 Missed</dd>
               </div>
             </dl>
           </div>
 
           <div class="p-6 pt-0 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center">
-            <span class="text-xs font-mono text-slate-600 font-medium">Architecture, Bottlenecks &amp; Roadmap</span>
+            <span class="text-xs font-mono text-slate-600 font-medium">Formal IR, 87-Part Corpus &amp; LNCS Paper</span>
             <button
               type="button"
               aria-haspopup="dialog"
@@ -656,7 +725,7 @@
           <p class="font-mono text-xs uppercase tracking-widest text-slate-600 font-bold mb-2">Capabilities</p>
           <h2 class="text-3xl font-extrabold tracking-tight text-slate-950">Technical Proficiencies & Tooling</h2>
         </div>
-        <span class="font-mono text-xs text-slate-600">Aligned with Google Hardware Engineering</span>
+        <span class="font-mono text-xs text-slate-600">Hardware Design &bull; Computational CAD &bull; ISO / ASME / WCAG 2.1 AA</span>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 font-mono text-xs">
@@ -694,13 +763,13 @@
         </div>
 
         <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-2xs">
-          <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold mb-3">AI</div>
-          <h4 class="font-bold text-slate-900 mb-3 font-sans text-sm">KBE, MCP &amp; AI Synthesis</h4>
+          <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold mb-3">IR</div>
+          <h4 class="font-bold text-slate-900 mb-3 font-sans text-sm">ParametriGraph, KBE &amp; CAD Systems</h4>
           <ul class="space-y-2 text-slate-700">
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>KBE &amp; MOKA Methodologies</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Model Context Protocol (MCP v2)</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>C# STA COM Interop (.NET 4.8)</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Distributed Ollama (Local 7B)</span></li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Feature Graph IR &amp; L-Attributed Grammar</span></li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Model Context Protocol (MCP) &amp; Python</span></li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>C# .NET 4.8 STA COM Interop</span></li>
+            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Automated B-Rep Verification (&delta; = 10 &mu;m)</span></li>
           </ul>
         </div>
       </div>
@@ -726,7 +795,7 @@
               During Summer 2026, I completed an extracurricular industrial engineering internship where I authored <strong>CE marking conformity dossiers</strong>, technical construction files, and comprehensive safety risk hazard assessments governed by European Directives (including the Machinery Directive 2006/42/EC / EU Regulation 2023/1230 and Low Voltage Directive 2014/35/EU). This direct factory-floor and regulatory compliance experience taught me that great design lives in the tolerances.
             </p>
             <p>
-              Simultaneously, I research the next generation of <strong>Design Technologist workflows</strong> for my Bachelor's Thesis (<em>TFG</em>): utilizing local Large Language Models (<strong>Qwen 2.5 Coder via Ollama</strong>) and the <strong>Model Context Protocol (MCP)</strong> to bridge high-level natural language intent directly into native SolidWorks parametric models via Python <code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-xs">win32com</code> dispatch. This investigation connects directly with my academic research appointments at ESI laboratories.
+              Simultaneously, for my Bachelor's Thesis (<em>TFG</em>) I architect <strong>ParametriGraph</strong> (<a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-mono text-xs">parametrigraph-core</a> &amp; <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-mono text-xs">parametrigraph-correccion</a>): a formal Feature Graph IR compiler, SolidWorks snapshot extractor, C# STA COM host, and descriptive spatial comparator (<code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-xs">CE-ESPACIAL-1</code> at &delta; = 10 &mu;m), accompanied by a Springer LNCS manuscript in preparation on L-attributed CAD IR grammars.
             </p>
           </div>
 
@@ -752,7 +821,7 @@
                   <span class="text-xs font-mono text-slate-600">2026–2027 • Curricular Practices</span>
                 </div>
                 <p class="text-xs text-slate-700 leading-relaxed font-sans">
-                  Undertaking 12 ECTS curricular engineering practices at ESI, UCA aligned directly with my Bachelor’s Thesis research: developing automated CAD synthesis architectures through Knowledge-Based Engineering (KBE) and the Model Context Protocol (MCP), establishing deterministic bridge protocols between generative reasoning models and parametric SolidWorks CAD kernels.
+                  Undertaking 12 ECTS curricular engineering practices at ESI, UCA aligned directly with my Bachelor’s Thesis (<strong>ParametriGraph</strong>): formalizing a two-pass L-attributed Feature Graph IR (0.7.2-draft), deterministic Python-to-C# STA SolidWorks compilation, and automated spatial B-Rep verification (&delta; = 10 &mu;m) across an 87-part industrial corpus.
                 </p>
                 <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-600">
                   <span>Focus: Automated CAD Synthesis, MCP, KBE &amp; Optimization</span>
@@ -808,9 +877,9 @@
               <p class="text-slate-600 text-[11px] mt-0.5">Machinery 2006/42/EC, LVD 2014/35/EU & Risk Files</p>
             </div>
             <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <span class="text-slate-600 uppercase text-[11px] block font-semibold">Target Roles</span>
-              <p class="mt-1 font-bold text-slate-950 font-sans text-sm">Hardware Product Design / Industrial Design / Design Technologist</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">Roles & Internships (2026–2027)</p>
+              <span class="text-slate-600 uppercase text-[11px] block font-semibold">Target Roles &amp; Mobility</span>
+              <p class="mt-1 font-bold text-slate-950 font-sans text-sm">Hardware / Industrial Product Design &amp; CAD Automation / KBE</p>
+              <p class="text-slate-600 text-[11px] mt-0.5">Internships &amp; Junior Roles &bull; Spain / EU Remote &bull; Open to Relocation</p>
             </div>
           </div>
         </aside>
@@ -837,7 +906,7 @@
   <!-- NATIVE HTML5 ACCESSIBLE DIALOG MODALS                                     -->
   <!-- ========================================================================= -->
 
-  <!-- DIALOG 1: KBE CAD Synthesis (AI & Hardware UX) -->
+  <!-- DIALOG 1: ParametriGraph (Dec 2026) -->
   <dialog
     id="kbe-dialog"
     aria-labelledby="kbe-dialog-title"
@@ -846,7 +915,7 @@
       <!-- Dialog Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
         <div>
-          <h2 id="kbe-dialog-title" class="text-xl font-bold text-slate-950">Automated CAD Synthesis via KBE & Industrial MCP Engine</h2>
+          <h2 id="kbe-dialog-title" class="text-xl font-bold text-slate-950">ParametriGraph: Formal CAD Compiler, IR &amp; Spatial Comparator</h2>
           <p class="text-xs font-mono text-slate-600 mt-0.5">Bachelor's Thesis (TFG) &bull; Curricular Practices (12 ECTS) &bull; <a href="https://tic259.uca.es/" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">GOAL Lab (TIC-259)</a> &bull; Escuela Superior de Ingeniería (ESI), UCA</p>
         </div>
         <button
@@ -862,296 +931,193 @@
       <div class="dialog-scroll p-6 overflow-y-auto space-y-7 text-sm text-slate-700">
         <!-- Iterative Progression Ribbon -->
         <div class="bg-slate-100/70 p-4 rounded-xl border border-slate-200">
-          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Research & Development Evolution (4 Phases)</p>
+          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Research &amp; Engineering Evolution (4 Phases)</p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center">
             <div class="bg-white p-2.5 rounded-lg border border-slate-200">
               <span class="text-blue-700 font-bold block">1. GenAI Limits</span>
-              <span class="text-slate-600 text-[11px]">Mesh rejection & modular kitchens</span>
+              <span class="text-slate-600 text-[11px]">Mesh rejection &amp; COM context collapse</span>
             </div>
             <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">2. KBE Decoupling</span>
-              <span class="text-slate-600 text-[11px]">Feature Graph IR & MCP v2</span>
+              <span class="text-blue-700 font-bold block">2. Feature Graph IR</span>
+              <span class="text-slate-600 text-[11px]">0.7.2-draft (36 nodes) &amp; MCP adapter</span>
             </div>
             <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">3. Empirical Bottlenecks</span>
-              <span class="text-slate-600 text-[11px]">Topological naming & 158 CI tests</span>
+              <span class="text-blue-700 font-bold block">3. 87-Part Corpus</span>
+              <span class="text-slate-600 text-[11px]">Snapshot v3.0 &amp; CE-ESPACIAL-1 (&delta;=10&mu;m)</span>
             </div>
             <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">4. Industrial MCP</span>
-              <span class="text-slate-600 text-[11px]">Know-how meta-compiler & pipeline</span>
+              <span class="text-blue-700 font-bold block">4. Formal Grammar</span>
+              <span class="text-slate-600 text-[11px]">2-pass L-attributed &amp; Springer LNCS</span>
             </div>
           </div>
         </div>
 
         <!-- 4-Layer Architecture Diagram SVG -->
         <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 p-4">
-          <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-800 text-xs font-mono text-slate-400">
-            <span>FIGURE 1.0: 4-LAYER DECOUPLED KBE CAD SYNTHESIS ARCHITECTURE</span>
-            <span class="text-emerald-400">SOLIDPILOT ECOSYSTEM (ANTHROPIC MCP V2 SDK)</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800 text-xs font-mono text-slate-400">
+            <span>FIGURE 1.0: PARAMETRIGRAPH CORE + CORRECCIÓN DUAL ARCHITECTURE</span>
+            <span class="text-emerald-400">IR 0.7.2-DRAFT &bull; C# STA &bull; CE-ESPACIAL-1</span>
           </div>
           <svg class="w-full h-auto text-slate-200" viewBox="0 0 680 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Background grid -->
             <path d="M 0 45 L 680 45 M 0 90 L 680 90 M 0 135 L 680 135" stroke="#1e293b" stroke-width="1"/>
             
-            <!-- Layer 1: Planner / Adapter -->
+            <!-- Layer 1: IR + Grammar -->
             <rect x="10" y="48" width="145" height="70" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="82" y="68" fill="#f8fafc" font-size="11" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">LAYER 1: PLANNER</text>
-            <text x="82" y="83" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">Multi-LLM Benchmarking</text>
-            <text x="82" y="96" fill="#38bdf8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">MCP v2 / recipe://</text>
-            <text x="82" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">Feature Graph IR JSON</text>
+            <text x="82" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">1. FORMAL IR + MCP</text>
+            <text x="82" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">0.7.2-draft (SI m / rad)</text>
+            <text x="82" y="96" fill="#38bdf8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">ir_schema.validate</text>
+            <text x="82" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">2-Pass L-Attributed</text>
 
             <line x1="155" y1="83" x2="178" y2="83" stroke="#38bdf8" stroke-width="2"/>
             <polygon points="183,83 173,78 173,88" fill="#38bdf8"/>
 
-            <!-- Layer 2: Deterministic Compiler -->
+            <!-- Layer 2: Deterministic Compiler & Lifter -->
             <rect x="183" y="48" width="150" height="70" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
-            <text x="258" y="68" fill="#f8fafc" font-size="11" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">LAYER 2: PYCOMPILER</text>
-            <text x="258" y="83" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">Pure Python (Zero AI)</text>
-            <text x="258" y="96" fill="#818cf8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">resolver.py + lowering.py</text>
-            <text x="258" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">Units: mm → Kernel m</text>
+            <text x="258" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">2. PYCOMPILER</text>
+            <text x="258" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">Pure Python (Zero AI)</text>
+            <text x="258" y="96" fill="#818cf8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">Compiler + Lifter v3.0</text>
+            <text x="258" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">0 COM Calls on Invalid IR</text>
 
             <line x1="333" y1="83" x2="356" y2="83" stroke="#818cf8" stroke-width="2"/>
             <polygon points="361,83 351,78 351,88" fill="#818cf8"/>
 
             <!-- Layer 3: C# STA Host -->
             <rect x="361" y="48" width="150" height="70" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
-            <text x="436" y="68" fill="#f8fafc" font-size="11" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">LAYER 3: C# STA HOST</text>
-            <text x="436" y="83" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">.NET 4.8 / STA Thread</text>
-            <text x="436" y="96" fill="#34d399" font-size="8" font-family="JetBrains Mono" text-anchor="middle">REST http://localhost:5000</text>
-            <text x="436" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">state_version Idempotency</text>
+            <text x="436" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">3. C# STA HOST</text>
+            <text x="436" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">.NET 4.8 / COM STA</text>
+            <text x="436" y="96" fill="#34d399" font-size="8" font-family="JetBrains Mono" text-anchor="middle">Quarantine Safety Guard</text>
+            <text x="436" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">404 STA Host Tests Pass</text>
 
             <line x1="511" y1="83" x2="534" y2="83" stroke="#34d399" stroke-width="2"/>
             <polygon points="539,83 529,78 529,88" fill="#34d399"/>
 
-            <!-- Layer 4: CAD Kernel -->
+            <!-- Layer 4: CAD Engine & Spatial Comparator -->
             <rect x="539" y="48" width="131" height="70" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="604" y="68" fill="#f8fafc" font-size="11" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">LAYER 4: CAD ENGINE</text>
-            <text x="604" y="83" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono" text-anchor="middle">SolidWorks 2025/2026</text>
-            <text x="604" y="96" fill="#f59e0b" font-size="8" font-family="JetBrains Mono" text-anchor="middle">Native Parametric B-Rep</text>
-            <text x="604" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">compare_parts &lt;1% Vol</text>
+            <text x="604" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">4. B-REP &amp; EVAL</text>
+            <text x="604" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">SolidWorks Native CAD</text>
+            <text x="604" y="96" fill="#f59e0b" font-size="8" font-family="JetBrains Mono" text-anchor="middle">CE-ESPACIAL-1 (&delta;=10&mu;m)</text>
+            <text x="604" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">parametrigraph-correccion</text>
 
-            <!-- Bottom status footer inside SVG -->
             <rect x="15" y="132" width="650" height="22" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-            <text x="340" y="147" fill="#94a3b8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">BIDIRECTIONAL INGESTION: FORWARD (NL PROMPT → 3D CAD) &amp; REVERSE (2D .DXF/.DWG → REBUILD_FROM_IR)</text>
+            <text x="340" y="147" fill="#94a3b8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">ROUND-TRIP PIPELINE: SLDPRT &rarr; SNAPSHOT v3.0 &rarr; LIFTER &rarr; IR 0.7.2-DRAFT &rarr; REBUILD &rarr; SPATIAL B-REP DIFF</text>
           </svg>
           <figcaption class="p-2.5 text-xs font-mono text-slate-300 bg-slate-900 border-t border-slate-800">
-            Strictly decoupled 4-layer architecture: LLMs reason purely on mechanical intent without touching COM objects, while deterministic Python/C# layers guarantee mathematical reproducibility and COM thread safety.
+            Strictly decoupled pipeline: invalid IR is rejected statically before touching SolidWorks COM, while reconstructed B-Rep solids are verified geometrically rather than by volume alone.
           </figcaption>
         </figure>
 
-        <!-- Section 1: Problem Statement & Context Collapse -->
+        <!-- Section 1: Formal Feature Graph IR & Zero-Execution Guarantee -->
         <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">1. Research Motivation, Upstream Foundations &amp; The CAD API Context Collapse</h3>
+          <h3 class="text-base font-bold text-slate-950 mb-2">1. Formal Feature Graph IR &amp; Two-Pass L-Attributed Grammar</h3>
           <p class="leading-relaxed mb-3">
-            Commercial generative AI models (Midjourney, CSM AI, Sloyd AI) produce non-manifold visual meshes without feature trees, parametric constraints, or machinable tangencies, making them completely useless for mechanical production. Concurrently, attempting to connect an LLM directly to the raw <strong>SolidWorks COM API</strong> fails due to <strong>API context collapse</strong>: exposing thousands of COM methods and objects blows token windows, incurs massive API costs, and triggers hallucinated method calls.
-          </p>
-          <p class="leading-relaxed mb-3">
-            The architectural foundation originates from the open-source bridge <a href="https://github.com/eyfel/mcp-server-solidworks" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-semibold font-mono text-xs">eyfel/mcp-server-solidworks</a>, which originally connected the SolidWorks API into Claude-compatible context streams. However, rigorous shop-floor and laboratory evaluation revealed that the baseline suffered from fatal concurrency crashes, unhandled COM Single-Threaded Apartment (STA) locks, and a lack of deterministic geometric lowering.
+            ParametriGraph decouples design reasoning (client-agnostic MCP adapters) from SolidWorks execution through a declarative <strong>Feature Graph IR (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">0.7.2-draft</code>)</strong> standardized in SI meters and radians. The language spans <strong>36 compiler node types</strong> (29 in the lifter dialect) and is specified mathematically in three layers: local node schema, context-sensitive graph/body-lifecycle rules, and geometric kernel realizability.
           </p>
           <p class="leading-relaxed">
-            By formalizing the project under <strong>Knowledge-Based Engineering (KBE / MOKA methodology)</strong>, we refactored the pipeline into a decoupled 4-layer architecture governed by a declarative <strong>Design Intermediate Representation (Feature Graph IR)</strong>. Crucially, empirical testing revealed that local open weights (like Qwen 2.5 Coder 7B) lack sufficient spatial intelligence to formulate 3D geometry from raw natural language prompts. However, when the spatial breakdown is guided (initially validated and verified through ChatGPT), Qwen outputs flawless, valid JSON AST. We are currently benchmarking across multiple LLM models (ChatGPT, Claude 3.5 Sonnet, and local Qwen 2.5) to quantify spatial reasoning accuracy, error rates, and token budgets.
+            Because cross-node citations and solid-body lifecycles are context-sensitive (unexpressible in JSON Schema alone), we formalized the static validator (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">ir_schema.validate</code>) as a <strong>two-pass L-attributed grammar</strong> (first pass computes global multi-body mode; second pass enforces topological ordering and body state). This guarantees <strong>zero SolidWorks COM execution calls on invalid IR</strong> and is documented in a formal IR specification alongside a <strong>Springer LNCS manuscript in preparation</strong> (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">gramatica-ir.tex</code>).
           </p>
         </section>
 
-        <!-- Section 2: Physical Distributed 2-Machine Infrastructure -->
+        <!-- Section 2: Dual Repository Ecosystem -->
         <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">2. Physical Distributed Infrastructure: 2-Node Local Area Network</h3>
-          <p class="leading-relaxed mb-3">
-            To eliminate reliance on proprietary cloud APIs (ChatGPT, Claude) and guarantee total data confidentiality without token metering, the system was physically deployed across a dedicated 2-machine local area network (LAN):
-          </p>
+          <h3 class="text-base font-bold text-slate-950 mb-2">2. Dual-Repository Ecosystem &amp; Provenance</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <span class="text-blue-700 font-bold block mb-1">MACHINE 1: INFERENCE SERVER ("THE BRAIN")</span>
+              <a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-bold block mb-1.5">parametrigraph-core &rarr;</a>
               <ul class="space-y-1 text-slate-700 text-[11px]">
-                <li>• <strong>Engine:</strong> Local Ollama Server (<code class="bg-slate-200 px-1 rounded">OLLAMA_HOST=0.0.0.0:11434</code>)</li>
-                <li>• <strong>Model:</strong> Qwen 2.5 Coder 7B (quantized in 8 GB VRAM)</li>
-                <li>• <strong>Workload:</strong> Generates strict JSON Feature Graph AST</li>
-                <li>• <strong>Cost &amp; Privacy:</strong> Zero recurring token cost, 100% on-premise IP</li>
+                <li>&bull; <strong>Compiler &amp; Extractor:</strong> <code class="bg-slate-200 px-1 rounded">compiler/solidworks/pycompiler/</code></li>
+                <li>&bull; <strong>Execution Host:</strong> C# .NET 4.8 STA COM service (<code class="bg-slate-200 px-1 rounded">execution/solidworks/</code>)</li>
+                <li>&bull; <strong>Contracts &amp; MCP:</strong> <code class="bg-slate-200 px-1 rounded">cad-planner/</code> &amp; <code class="bg-slate-200 px-1 rounded">adapters/claude/</code></li>
+                <li>&bull; <strong>Safety:</strong> Document-quarantine guardrails preventing source file mutation</li>
               </ul>
             </div>
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <span class="text-emerald-700 font-bold block mb-1">MACHINE 2: CAD WORKSTATION ("THE HANDS")</span>
+              <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-bold block mb-1.5">parametrigraph-correccion &rarr;</a>
               <ul class="space-y-1 text-slate-700 text-[11px]">
-                <li>• <strong>CAD Host:</strong> Active SolidWorks 2025/2026 workstation</li>
-                <li>• <strong>Execution Host:</strong> <code class="bg-slate-200 px-1 rounded">SolidworksExecution.exe</code> on C# .NET 4.8</li>
-                <li>• <strong>Thread Safety:</strong> Dedicated Single-Threaded Apartment (STA)</li>
-                <li>• <strong>Python Runtime:</strong> Dedicated <code class="bg-slate-200 px-1 rounded">.venv-qwen</code> running <code class="bg-slate-200 px-1 rounded">pycompiler</code></li>
+                <li>&bull; <strong>Spatial Criterion:</strong> <code class="bg-slate-200 px-1 rounded">CE-ESPACIAL-1</code> (&delta; = 10 &mu;m)</li>
+                <li>&bull; <strong>5 Verdicts:</strong> IDENTICA, EQUIVALENTE, DIFERENTE, INDETERMINADA_POR_TOLERANCIA, INDETERMINADA_SIN_COTA</li>
+                <li>&bull; <strong>Anti-Cheat Design:</strong> Never decides equivalence on volume alone</li>
+                <li>&bull; <strong>Provenance:</strong> GNU AGPLv3 derived from <code class="bg-slate-200 px-1 rounded">eyfel/mcp-server-solidworks</code> (SolidPilot)</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <!-- Section 3: Empirical Benchmarks & Lab Verification -->
+        <!-- Section 3: Verified Empirical Benchmarks (December 2026) -->
         <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">3. Verified Empirical Milestones (Laboratory Audit October 2026)</h3>
+          <h3 class="text-base font-bold text-slate-950 mb-2">3. Verified Empirical Milestones (December 2026 Audit)</h3>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono mb-4">
             <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Offline Test Suite</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">158 Tests Passed</dd>
+              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Total Automated Tests</dt>
+              <dd class="text-slate-900 font-bold text-sm mt-0.5">4,400+ Passed</dd>
             </div>
             <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Smoke Test Flow</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">Zero Manual Touch</dd>
+              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">87-Part Extraction</dt>
+              <dd class="text-slate-900 font-bold text-sm mt-0.5">87/87 Snapshot v3.0</dd>
             </div>
             <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">2D Rebuild Accuracy</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">&lt; 0.02% Vol Dev</dd>
+              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">End-to-End Rebuilds</dt>
+              <dd class="text-slate-900 font-bold text-sm mt-0.5">54/68 (Geo Mode)</dd>
             </div>
             <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Assembly Mates</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">~17 Parts Submicron</dd>
+              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Mutation Oracles</dt>
+              <dd class="text-slate-900 font-bold text-sm mt-0.5">0/192,810 Missed</dd>
             </div>
           </div>
 
           <ul class="space-y-2 text-slate-700 text-xs font-mono">
             <li class="flex items-start gap-2">
               <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>158 Unit &amp; Integration Tests in CI:</strong> Verified offline without SolidWorks open, validating tool schemas, compiler lowering contracts, and 2D drafting dialects.</span>
+              <span><strong>4,400+ Automated Tests Across Both Repos:</strong> 2,589 Core pytest + 404 C# STA host tests + 1,408 Corrección pytest running deterministically in CI.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>Distributed LAN Smoke Test:</strong> Sent natural language prompt from CAD workstation to inference server (10.142.154.1:11434), returned validated AST JSON, and compiled native solid in SolidWorks with zero human intervention.</span>
+              <span><strong>87-Part SolidWorks Corpus Round-Trip:</strong> 87/87 models extracted to snapshot v3.0 with intact source files; 68 complete IR graphs lifted; 54/68 rebuilt end-to-end in SolidWorks (geometry mode), with 39/53 read-back models matching B-Rep topology &amp; centroid within &delta; = 10 &mu;m.</span>
             </li>
             <li class="flex items-start gap-2">
               <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>1st-Pass Primitives Synthesized by Qwen 2.5 Coder 7B:</strong> Successfully generated prismatic boxes, solid cylinders, concave polygonal prisms, 4-corner hole plates, and basic stepped shafts.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>High-Complexity Human-Authored IR Verification:</strong> Built L-brackets with triangular gussets &amp; 5 holes, sweeps/lofts, complex hole patterns, multi-bend sheet metal, and assemblies up to ~17 components mated with submicron precision.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>Documentary Reverse Engineering (2D Drawing → 3D Model):</strong> Reconstructed 9 real production drawings (.DXF/.DWG) across 4 internal samples and 5 shop-floor sheets (A4/A3/A1, scales 1:1 to 1:10), calculating nominal volume from title block mass with a deviation of <strong>under 0.02%</strong>.</span>
+              <span><strong>Formal Grammar &amp; Mutation Rigor:</strong> 1,506/1,506 IR citation mutations rejected across 67 complete graphs, plus 0/192,810 undetected citation mutations under an independent Mutation-Per-Citation (MPC) oracle.</span>
             </li>
           </ul>
         </section>
 
-        <!-- Section 4: Real Bottlenecks & Architectural Lessons (The Core Rigor) -->
+        <!-- Section 4: Engineering Bottlenecks & Quarantine Guardrails -->
         <section class="p-4 bg-amber-50/70 border border-amber-200 rounded-xl">
           <div class="flex items-center gap-2 mb-2">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-            <h3 class="text-sm font-bold text-amber-950 uppercase tracking-wider font-mono">4. Real Engineering Bottlenecks &amp; Experimental Learnings</h3>
+            <h3 class="text-sm font-bold text-amber-950 uppercase tracking-wider font-mono">4. Production Engineering Bottlenecks Solved</h3>
           </div>
-          <p class="text-xs text-amber-900 leading-relaxed mb-3">
-            Real laboratory testing against local models revealed critical geometric bottlenecks that conventional demos conceal:
-          </p>
 
           <div class="space-y-3 text-xs text-slate-800">
             <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">A. The Topological Naming Problem &amp; Face Resolution</strong>
+              <strong class="text-slate-900 font-mono block mb-1">A. Two-Mode Sketch Compilation (Geometry vs. Full Constraint Mode)</strong>
               <p class="leading-relaxed text-slate-700">
-                In <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">resolver.py</code> (v0), face selection was restricted to top faces (<math class="font-mono text-xs"><mi>n&#770;</mi> &middot; <mi>j&#770;</mi> &ge; 0.9</math>). When Qwen attempted an L-bracket via orthogonal extrusions on lateral faces, the system could not resolve the perpendicular face, causing infinite loops. Solved by designing a <em>durable reference resolver</em> tracking topological entity IDs across FeatureTree rebuilds.
+                Empirical runs on the 87-part corpus revealed that injecting SolidWorks sketch relations via COM could trigger <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">RPC_E_SERVERFAULT</code> or frame rotation regressions. Isolating a clean <em>geometry-first</em> compilation mode while preserving constraints/dimensions in the IR recovered 11 additional parts (43 &rarr; 54 of 68 rebuilt end-to-end).
               </p>
             </div>
 
             <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">B. Multi-Body Scoping &amp; Parameter Lowering Truncation</strong>
+              <strong class="text-slate-900 font-mono block mb-1">B. COM Document-Quarantine &amp; Silent-Mutation Prevention</strong>
               <p class="leading-relaxed text-slate-700">
-                When modeling stepped shafts on offset planes, SolidWorks temporarily instantiates disconnected bodies. In <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">SolidWorksService.Features.cs</code>, <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">FeatureCut4</code> had <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">UseFeatScope = true</code> enabled, stopping a 90 mm hole prematurely at 30 mm at the first body boundary. Patched by enforcing <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">AllBodies = true</code> and updating <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">lowering.py</code> to support explicit blind depth end-conditions.
+                SolidWorks COM API calls such as <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">GetDefinition</code> on sculpt intersections or <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">ReleaseSelectionAccess</code> can silently flip <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">GetSaveFlag</code> or roll back feature trees. Implemented per-step dirty-flag tracking, read-only extraction guards, and automatic host quarantine halting before any master CAD file can be altered.
               </p>
             </div>
 
             <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">C. 2D Drawing Discretization &amp; Silent Degradation</strong>
+              <strong class="text-slate-900 font-mono block mb-1">C. Descriptive Spatial Comparison vs. Volume-Only Checks</strong>
               <p class="leading-relaxed text-slate-700">
-                Ingesting shop drawings in <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">dxf_read.py</code> failed when encountering <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">SPLINE</code> entities and exploded dimension annotations, producing 0 closed loops and silently falling back to a dummy bounding box. Solved by implementing chordal spline discretization into polyline segments and strict bounding-box validation guardrails.
+                Volume matching misses hollowed vs. solid shells (N11) or separate vs. merged bosses (N9). <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">parametrigraph-correccion</code> enforces <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">CE-ESPACIAL-1</code>: spatial equivalence requires explicit coordinate/datum verification within &delta; = 10 &mu;m, rejecting false positives across 1,408 tests.
               </p>
             </div>
-
-            <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">D. Spatial Intelligence &amp; Multi-LLM Benchmarking: Cloud vs. Local SLMs</strong>
-              <p class="leading-relaxed text-slate-700">
-                Frontier cloud models (ChatGPT, Claude 3.5 Sonnet) possess high spatial intuition to interpret unstructured natural language geometry, but incur token latencies, recurring API fees, and vendor lock-in. Conversely, local open-weight SLMs (Qwen 2.5 Coder 7B) initially struggle with unguided 3D spatial decomposition, yet when provided with structured spatial guidance, they generate 100% syntactically valid Feature Graph AST JSON. We are actively conducting quantitative benchmarking across multiple LLM models to measure spatial accuracy, syntactic error rates, and token consumption budgets.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 5: The New Strategic Vector: Industrial MCP Server Generator -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">5. The Strategic Vector: Industrial Domain-Specific MCP Generator</h3>
-          <p class="leading-relaxed mb-3">
-            A universal 80-tool MCP server fails in production: it induces token bloat, causes context collapse, and allows LLMs to suggest unmanufacturable geometry (zero-draft injection parts, impossible bend radii). Factories do not manufacture arbitrary mathematical solids; they operate within <strong>bounded solution spaces</strong> dictated by machine tooling and company know-how.
-          </p>
-
-          <div class="p-4 bg-slate-900 text-slate-200 rounded-xl font-mono text-xs space-y-3">
-            <span class="text-sky-400 font-bold block">// The Industrial MCP Meta-Compiler Architecture</span>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[11px]">
-              <div class="p-2.5 bg-slate-800 rounded border border-slate-700">
-                <span class="text-emerald-400 font-bold block mb-1">1. Know-How Ingestion</span>
-                <span>Extracts plant DFM rules (mold draft, tooling cutter radii, K-factors, ERP article codes, corporate title blocks).</span>
-              </div>
-              <div class="p-2.5 bg-slate-800 rounded border border-slate-700">
-                <span class="text-indigo-400 font-bold block mb-1">2. Meta-Compiling Server</span>
-                <span>Scaffolds a bespoke MCP server with domain-restricted IR schemas (<code class="text-sky-300">recipe://usage/empresa_x</code>) and composite tools (<code class="text-sky-300">create_sheetmetal_enclosure</code>).</span>
-              </div>
-              <div class="p-2.5 bg-slate-800 rounded border border-slate-700">
-                <span class="text-amber-400 font-bold block mb-1">3. Automated Factory Output</span>
-                <span>Emits full deliverable bundle: 3D SLDPRT/SLDASM, STEP/IGES, dimensioned 2D PDF/DWG, unfolded DXF flat pattern, and ERP BOM.</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 6: Technical Comparative Matrix -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">6. Technical Evolution Matrix (Proposal vs. Lab Audit vs. Industrial Vector)</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono border border-slate-200 rounded-xl overflow-hidden">
-              <thead class="bg-slate-100 text-slate-800">
-                <tr>
-                  <th class="p-2.5 border-b border-slate-200">Technical Dimension</th>
-                  <th class="p-2.5 border-b border-slate-200">Initial Phase (TFG Proposal)</th>
-                  <th class="p-2.5 border-b border-slate-200">Current State (Refactored Pipeline / Lab Audit)</th>
-                  <th class="p-2.5 border-b border-slate-200">Future Vector (Industrial MCP Generator &amp; Pipeline)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700 bg-white text-[11px]">
-                <tr>
-                  <td class="p-2.5 font-semibold text-slate-900">Case Study Domain</td>
-                  <td class="p-2.5">Modular cabinetry (kitchen units)</td>
-                  <td class="p-2.5">Parametric primitives &amp; standard mechanical parts (flanges, shafts, L-brackets, sheet metal)</td>
-                  <td class="p-2.5">Domain-specific MCP server generation for manufacturing families and plant know-how</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold text-slate-900">AI Model &amp; Reasoning</td>
-                  <td class="p-2.5">Commercial cloud LLM (ChatGPT / Claude exploratory prompting)</td>
-                  <td class="p-2.5">Multi-LLM Benchmarking: Qwen 2.5 Coder (Local, 8GB VRAM) vs. ChatGPT / Claude (spatial reasoning &amp; token audits)</td>
-                  <td class="p-2.5">Specialized local SLMs with structured spatial planning and deterministic guardrails</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold text-slate-900">CAD Interop &amp; Lowering</td>
-                  <td class="p-2.5">Excel design tables &amp; brittle VBA macros</td>
-                  <td class="p-2.5">Feature Graph IR + Pure-Python compiler + C# STA Host (refactored upstream base)</td>
-                  <td class="p-2.5">Domain-restricted IR schemas &amp; custom MCP tooling recipes</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold text-slate-900">Autonomy Level</td>
-                  <td class="p-2.5">Assisted / semi-automated with constant manual intervention</td>
-                  <td class="p-2.5">Autonomous pipeline from natural language prompt or 2D DXF to native CAD with geometric verification</td>
-                  <td class="p-2.5">End-to-end unattended manufacturing pipeline (specification to CAM/ERP deliverables)</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold text-slate-900">Error Handling &amp; Verification</td>
-                  <td class="p-2.5">Manual visual inspection in CAD viewport</td>
-                  <td class="p-2.5">Offline CI test suite (158 tests) + objective volume verification (&lt;0.02% 2D error)</td>
-                  <td class="p-2.5">Formal KBE pre-validation + automated volumetric &amp; BOM compliance audit</td>
-                </tr>
-                <tr>
-                  <td class="p-2.5 font-semibold text-slate-900">Production Deliverables</td>
-                  <td class="p-2.5">Manual CAD configurations &amp; conceptual renders</td>
-                  <td class="p-2.5">Native parametric SLDPRT solids, STEP files &amp; rebuild logs</td>
-                  <td class="p-2.5">Full manufacturing bundle (SLDPRT/ASM, STEP, 2D drawings, CNC DXF flat patterns, BOM)</td>
-                </tr>
-              </tbody>
-            </table>
           </div>
         </section>
       </div>
 
       <!-- Dialog Footer -->
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
+      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex flex-wrap gap-3 justify-between items-center">
+        <div class="flex gap-2">
+          <a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="repo-pill">parametrigraph-core</a>
+          <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="repo-pill">parametrigraph-correccion</a>
+        </div>
         <button
           type="button"
           onclick="closeHardwareDialog('kbe-dialog')"
@@ -1835,6 +1801,49 @@
         }
       });
     });
+
+    // Accessible mobile navigation drawer toggle
+    const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
+    const mobileDrawer = document.getElementById('mobile-nav-drawer');
+    if (mobileToggleBtn && mobileDrawer) {
+      const setDrawerOpen = (open) => {
+        mobileDrawer.hidden = !open;
+        mobileToggleBtn.setAttribute('aria-expanded', String(open));
+      };
+      mobileToggleBtn.addEventListener('click', () => {
+        setDrawerOpen(mobileDrawer.hidden);
+      });
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileDrawer.hidden) {
+          setDrawerOpen(false);
+          mobileToggleBtn.focus();
+        }
+      });
+    }
+
+    // URL hash deep-linking for direct case-study dialog opening
+    const hashDialogMap = {
+      '#parametrigraph': 'kbe-dialog',
+      '#kbe': 'kbe-dialog',
+      '#koky': 'koky-dialog',
+      '#aerostream': 'aerostream-dialog',
+      '#ucachew': 'ucachew-dialog',
+      '#flatpack': 'flatpack-dialog'
+    };
+    function openDialogFromHash() {
+      const targetId = hashDialogMap[window.location.hash.toLowerCase()];
+      if (targetId) {
+        const dlg = document.getElementById(targetId);
+        if (dlg && !dlg.open) {
+          openHardwareDialog(targetId, document.activeElement);
+        }
+      }
+    }
+    window.addEventListener('DOMContentLoaded', openDialogFromHash);
+    window.addEventListener('hashchange', openDialogFromHash);
   </script>
 </body>
 </html>

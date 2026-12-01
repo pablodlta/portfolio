@@ -91,7 +91,7 @@
      \textbf{3D CAD \& Surfacing:} SolidWorks (Parametric Assemblies \& Advanced Surfacing), CATIA V5 (Part Design, Assembly, GSD), AutoCAD 2D. \\
      \textbf{DFM/DFA \& Tooling Design:} Plastic Injection Molding, High-Pressure Die Casting, Extrusion Blow Molding, Aluminum Extrusion, Deep Drawing, CNC Machining, Split-Die Tooling, Draft/Parting Optimization. \\
      \textbf{Mechanisms \& Analysis:} Kinematic Hinges, Tolerance Stack-up (Worst-Case/RSS), GD\&T (ISO 1101 / ASME Y14.5), FEA Stress Analysis, Ashby Material Selection (CES EduPack), Life Cycle Assessment (SolidWorks Sustainability). \\
-     \textbf{Computational Hardware \& AI:} Knowledge-Based Engineering (KBE), Model Context Protocol (MCP v2), AST JSON Compilation, C\# .NET COM STA Interop, Python win32com, Local LLMs (Ollama / Qwen 2.5 Coder 7B). \\
+     \textbf{Computational Hardware \& AI:} ParametriGraph Feature Graph IR (0.7.2-draft), Knowledge-Based Engineering (KBE), Model Context Protocol (MCP), L-Attributed Grammars, C\# .NET 4.8 COM STA Interop, Python, SolidWorks API, Local LLMs (Ollama / Qwen 2.5 Coder). \\
      \textbf{Prototyping, CMF \& Testing:} FDM Rapid Prototyping (PLA, TPU Shore A80), CMF Callouts (VDI 3400, Ra Roughness), PVD DLC Coatings, Automotive Spray Finishing, Functional Ergonomic Validation. \\
      \textbf{Standards \& Regulatory:} European CE Marking, Machinery Directive (2006/42/EC), Low Voltage Directive (2014/35/EU), EN ISO 12100 Risk Files, EN 71-3, FDA 21 CFR \S177.2600, ISO 3394 Palletization. \\
      \textbf{Languages:} Spanish (Native), English (C1 -- Advanced Professional / Aptis Certified), French (A2 -- Pre-Intermediate), German (A1 -- Beginner).
@@ -106,7 +106,7 @@
       {Research Intern -- Automated CAD Synthesis \& KBE (GOAL Lab, TIC-259)}{Cádiz, Spain}
       {Curricular Internship (12 ECTS) $|$ \href{https://tic259.uca.es/}{tic259.uca.es} -- Escuela Superior de Ingeniería (ESI)}{2026 -- 2027}
       \resumeItemListStart
-        \resumeItem{Advancing Bachelor's Thesis research on generative CAD automation, developing Model Context Protocol (MCP) and Knowledge-Based Engineering (KBE) pipelines that bridge LLM reasoning to parametric SolidWorks kernels.}
+        \resumeItem{Advancing Bachelor's Thesis research (ParametriGraph) on formal Feature Graph IR compilation, deterministic SolidWorks COM STA execution, and spatial B-Rep verification; co-authoring a Springer LNCS manuscript on L-attributed IR grammars.}
       \resumeItemListEnd
 
     \resumeSubheading
@@ -130,11 +130,11 @@
   \resumeSubHeadingListStart
 
     \resumeProjectHeading
-      {\textbf{SolidPilot: Autonomous CAD Synthesis (KBE \& MCP)} $|$ \emph{SolidWorks, Python, C\#}}{2026 -- Present}
+      {\textbf{ParametriGraph: Formal CAD Compiler, IR \& Spatial Comparator} $|$ \emph{SolidWorks, Python, C\#, MCP}}{2026 -- Present}
       \resumeItemListStart
-        \resumeItem{Engineered a decoupled 4-layer KBE architecture translating natural-language design intent into native parametric SolidWorks solids, achieving 100\% build pass rate across 158 CI tests and $<$0.02\% volumetric rebuild error on 9 production drawings.}
-        \resumeItem{Eliminated COM threading deadlocks and memory leaks by developing an isolated C\# .NET 4.8 STA host service communicating via an HTTP REST loop with idempotency state tracking.}
-        \resumeItem{Preserved corporate IP confidentiality with zero recurring API costs by deploying a distributed 2-node LAN inference pipeline hosting a local quantized Qwen 2.5 Coder 7B model emitting schema-validated Feature Graph IR JSON.}
+        \resumeItem{Architected a dual-repo ecosystem (\href{https://github.com/pablodlta/parametrigraph-core}{parametrigraph-core} \& \href{https://github.com/pablodlta/parametrigraph-correccion}{parametrigraph-correccion}) with a formal Feature Graph IR (0.7.2-draft, 36 node types) validated via a two-pass L-attributed grammar rejecting 1,506/1,506 citation mutations with zero SolidWorks COM calls on invalid IR.}
+        \resumeItem{Eliminated COM threading deadlocks via an isolated C\# .NET 4.8 STA host service and document-quarantine safety protocol; verified across 4,400+ automated tests (2,589 Core + 404 C\# STA + 1,408 Comparator) and an 87-part SolidWorks corpus (87/87 snapshot v3.0 extractions, 54/68 geometry-mode rebuilds).}
+        \resumeItem{Built a descriptive spatial CAD comparator (CE-ESPACIAL-1 at $\delta = 10\,\mu$m, never deciding on volume alone) with 39/53 read-back B-Rep topology \& centroid matches within 10 $\mu$m and 0/192,810 undetected citation mutations.}
       \resumeItemListEnd
 
     \resumeProjectHeading
