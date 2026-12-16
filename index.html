@@ -1,25 +1,22 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Portfolio of Pablo de la Torre Aragón — Industrial Design & Product Development Engineering student specializing in Hardware DFM, LCA, and ParametriGraph (Formal CAD Compilation & AI/KBE).">
+  <title>Pablo de la Torre Aragón | Ingeniería en Diseño Industrial (UCA)</title>
+  <meta name="description" content="Estudiante de último curso de Ingeniería en Diseño Industrial (UCA). TFG en el grupo GOAL: un compilador de piezas de SolidWorks hecho con agentes de IA.">
   <meta name="author" content="Pablo de la Torre Aragón">
-  <meta name="theme-color" content="#f8fafc">
-  <title>Pablo de la Torre Aragón | Industrial Design, Hardware DFM &amp; Automated CAD (ParametriGraph)</title>
+  <meta name="theme-color" content="#fbfbfa">
 
-  <!-- Open Graph / Social Sharing Metadata -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pablo de la Torre Aragón | Industrial Design &amp; Automated CAD (ParametriGraph)">
-  <meta property="og:description" content="Hardware Product Design, DFM/LCA, CE Compliance &amp; ParametriGraph: formal CAD IR compiler and spatial B-Rep comparator for SolidWorks.">
+  <meta property="og:title" content="Pablo de la Torre Aragón">
+  <meta property="og:description" content="Estudiante de último curso de Ingeniería en Diseño Industrial (UCA). TFG en el grupo GOAL: un compilador de piezas de SolidWorks hecho con agentes de IA.">
   <meta property="og:url" content="https://pablodlta.github.io/portfolio/">
-  <meta property="og:image" content="https://pablodlta.github.io/portfolio/assets/img/koky-render-main.jpg">
+  <meta property="og:image" content="https://pablodlta.github.io/portfolio/assets/img/koky-proto-assembly.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pablo de la Torre Aragón | Hardware Product Design &amp; ParametriGraph">
-  <meta name="twitter:description" content="Industrial Design &amp; Product Development Engineering Portfolio: Hardware DFM, LCA &amp; ParametriGraph CAD Automation.">
 
   <script type="application/ld+json">
   {
@@ -28,10 +25,10 @@
     "name": "Pablo de la Torre Aragón",
     "url": "https://pablodlta.github.io/portfolio/",
     "email": "mailto:pablodelatorrearagon@gmail.com",
-    "jobTitle": "Industrial Design & Product Development Engineering Student",
+    "jobTitle": "Estudiante de Ingeniería en Diseño Industrial y Desarrollo del Producto",
     "affiliation": {
       "@type": "CollegeOrUniversity",
-      "name": "Universidad de Cádiz — Escuela Superior de Ingeniería (ESI)"
+      "name": "Universidad de Cádiz, Escuela Superior de Ingeniería"
     },
     "sameAs": [
       "https://www.linkedin.com/in/pablodlta/",
@@ -40,1810 +37,516 @@
   }
   </script>
 
-  <!-- Preload fonts to mitigate FOIT/FOUT -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
-
-  <!-- Production AOT CSS + Enhancements -->
-  <link rel="stylesheet" href="assets/css/dist.min.css">
-  <link rel="stylesheet" href="assets/css/enhancements.css">
-
-  <!-- Google Model Viewer for Interactive 3D WebGL inspection -->
-  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500&display=swap">
 
   <style>
-    /* Mitigates horizontal layout shifts when dialogs toggle overflow */
-    html {
-      scrollbar-gutter: stable;
+    :root {
+      --bg: #fbfbfa;
+      --surface: #ffffff;
+      --text: #16181d;
+      --muted: #545a64;
+      --line: #e2e4e7;
+      --accent: #1f4e79;
+      --accent-hover: #163a5a;
+      --radius-control: 8px;
+      --radius-card: 12px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", monospace;
     }
-    /* Prevents closed dialogs from occupying vertical layout space below footer */
-    dialog:not([open]) {
-      display: none !important;
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-padding-top: 72px; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
     }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .prose { max-width: 68ch; }
+
+    .skip {
+      position: absolute; left: -9999px; top: 8px;
+      background: var(--surface); padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-control);
+    }
+    .skip:focus { left: 8px; z-index: 10; }
+
+    /* Cabecera */
+    .site-header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgb(251 251 250 / 0.94);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 56px; flex-wrap: wrap;
+    }
+    .site-header .home { color: var(--text); font-weight: 500; text-decoration: none; }
+    .nav-links {
+      display: flex; flex-wrap: wrap; gap: 4px 20px;
+      list-style: none; margin: 0; padding: 0; font-size: 15px;
+    }
+    .site-header nav a { color: var(--muted); text-decoration: none; transition: color 160ms var(--ease); }
+    .site-header nav a:hover { color: var(--text); }
+
+    /* Menú en móvil */
+    .nav-menu { display: none; position: relative; }
+    .nav-menu summary {
+      display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px;
+      border: 1px solid var(--line); border-radius: var(--radius-control);
+      list-style: none; cursor: pointer; font-size: 15px; color: var(--text);
+    }
+    .nav-menu summary::-webkit-details-marker { display: none; }
+    .nav-menu ul {
+      position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px;
+      display: grid; gap: 2px; margin: 0; padding: 8px; list-style: none;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    .nav-menu a { display: block; padding: 8px 12px; border-radius: 4px; }
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .nav-menu { display: block; }
+    }
+
+    /* Secciones */
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    section:first-of-type { border-top: 0; }
+
+    h1, h2, h3 { font-weight: 500; line-height: 1.25; margin: 0; }
+    h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.08; letter-spacing: -0.02em; }
+    h2 { font-size: 28px; margin-bottom: 24px; }
+    strong, b { font-weight: 500; }
+    h3 { font-size: 18px; }
+    p { margin: 0 0 16px; }
+    p:last-child { margin-bottom: 0; }
+
+    .muted { color: var(--muted); }
+
+    /* Presentación */
+    .intro { padding: 96px 0 80px; }
+    @media (max-width: 720px) { .intro { padding: 48px 0 56px; } }
+    .intro h1 { margin-bottom: 24px; }
+    .intro .lead { font-size: 20px; line-height: 1.55; }
+    .actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px;
+      margin-top: 32px; font-size: 16px;
+    }
+    .button {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+      background: var(--accent); color: #fff; border-radius: var(--radius-control);
+      text-decoration: none; font-weight: 500;
+      transition: background-color 160ms var(--ease);
+    }
+    .button:hover { background: var(--accent-hover); color: #fff; }
+
+    /* Diagrama del compilador */
+    .pipeline {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center; gap: 12px;
+      margin: 32px 0;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+    }
+    .node {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      text-align: center;
+      background: var(--bg);
+    }
+    .node strong { display: block; font-weight: 500; }
+    .node span { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .edge { text-align: center; font-size: 14px; color: var(--muted); }
+    .edge .arrow { display: block; font-size: 18px; line-height: 1; color: var(--text); }
+    .pipeline-notes {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line);
+      font-size: 15px; color: var(--muted);
+    }
+    .pipeline-notes strong { color: var(--text); font-weight: 500; }
+
+    @media (max-width: 720px) {
+      .pipeline { grid-template-columns: 1fr; }
+      .edge .arrow { transform: rotate(90deg); margin: 0 auto 4px; width: 18px; }
+      .pipeline-notes { grid-template-columns: 1fr; }
+    }
+
+    .parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 40px; margin: 0; }
+    .parts div { min-width: 0; }
+    .parts dt { font-weight: 500; }
+    .parts dd { margin: 4px 0 0; color: var(--muted); }
+    @media (max-width: 720px) { .parts { grid-template-columns: 1fr; } }
+
+    .note {
+      margin-top: 32px; padding: 16px 20px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+      font-size: 16px;
+    }
+
+    /* Método */
+    .steps { margin: 24px 0; padding-left: 24px; }
+    .steps li { margin-bottom: 12px; padding-left: 4px; }
+    .steps li::marker { color: var(--muted); }
+    .subhead { margin: 40px 0 20px; }
+    .after-parts { margin-top: 32px; }
+
+    /* Experiencia */
+    .jobs { list-style: none; margin: 0; padding: 0; }
+    .jobs > li {
+      display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px;
+      padding: 24px 0; border-top: 1px solid var(--line);
+    }
+    .jobs > li:first-child { border-top: 0; padding-top: 0; }
+    .jobs .when {
+      color: var(--muted); font-family: var(--mono); font-size: 14px; line-height: 22px;
+      font-variant-numeric: tabular-nums;
+    }
+    .jobs .org { color: var(--muted); margin: 4px 0 12px; }
+    .jobs ul { margin: 0; padding-left: 20px; list-style: disc; }
+    .jobs ul li { margin-bottom: 8px; }
+    @media (max-width: 720px) {
+      .jobs > li { grid-template-columns: 1fr; }
+    }
+
+    /* Proyectos */
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .projects li { min-width: 0; }
+    .projects figure { margin: 0 0 16px; }
+    .projects img {
+      width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface);
+    }
+    .projects img.drawing { object-fit: contain; padding: 8px; background: #fff; }
+    .projects h3 { margin-bottom: 8px; }
+    .projects h3 .year { color: var(--muted); font-weight: 400; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .projects p { font-size: 16px; }
+    .projects .tools { color: var(--muted); font-size: 15px; }
+    @media (max-width: 720px) { .projects { grid-template-columns: 1fr; } }
+
+    /* Competencias */
+    .skills { margin: 0; }
+    .skills div {
+      display: grid; grid-template-columns: 200px 1fr; gap: 8px 32px;
+      padding: 12px 0; border-top: 1px solid var(--line);
+    }
+    .skills div:first-child { border-top: 0; padding-top: 0; }
+    .skills dt { font-weight: 500; }
+    .skills dd { margin: 0; }
+    @media (max-width: 720px) { .skills div { grid-template-columns: 1fr; gap: 4px; } }
+
+    /* Contacto */
+    .contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 18px; }
+
+    footer { border-top: 1px solid var(--line); padding: 24px 0 40px; font-size: 14px; color: var(--muted); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
 
-  <!-- Skip link for WCAG 2.1 AA keyboard compliance -->
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-slate-900 focus:text-white focus:rounded-lg focus:shadow-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-xs font-semibold">
-    Skip to main content
-  </a>
-
-  <!-- Global Sticky Navigation Bar -->
-  <header id="top" class="sticky top-0 z-40 backdrop-blur-md bg-white/90 border-b border-slate-200 shadow-sm transition-colors">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <a href="#top" class="font-bold tracking-tight text-slate-900 hover:text-blue-700 transition-colors inline-flex items-center gap-2">
-        <span class="w-3 h-3 rounded-full bg-slate-900 inline-block"></span>
-        <span>Pablo de la Torre</span>
-        <span class="hidden sm:inline text-xs font-mono font-normal text-slate-600 border-l border-slate-300 pl-2 ml-1">Industrial Design &amp; Automated CAD Engineering</span>
-      </a>
-
-      <nav aria-label="Main Navigation" class="hidden sm:flex items-center space-x-7 text-sm font-semibold text-slate-700">
-        <a href="#projects" class="hover:text-slate-950 transition-colors py-2">Case Studies</a>
-        <a href="#research" class="hover:text-slate-950 transition-colors py-2">ParametriGraph</a>
-        <a href="#skills" class="hover:text-slate-950 transition-colors py-2">Technical Proficiencies</a>
-        <a href="#about" class="hover:text-slate-950 transition-colors py-2">Background</a>
-        <a href="assets/Pablo_de_la_Torre_CV.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 transition-colors py-2 font-mono text-xs">CV (PDF)</a>
-        <a href="mailto:pablodelatorrearagon@gmail.com" class="text-blue-700 hover:text-blue-900 font-semibold px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 transition-colors">
-          Contact
-        </a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="home" href="#main">Pablo de la Torre Aragón</a>
+      <nav aria-label="Secciones">
+        <ul class="nav-links">
+          <li><a href="#tfg">TFG</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <details class="nav-menu">
+          <summary>Menú</summary>
+          <ul>
+            <li><a href="#tfg">TFG</a></li>
+            <li><a href="#metodo">Método</a></li>
+            <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </details>
       </nav>
-
-      <button
-        type="button"
-        id="mobile-menu-toggle"
-        class="mobile-menu-btn"
-        aria-expanded="false"
-        aria-controls="mobile-nav-drawer"
-        aria-label="Open navigation menu">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
     </div>
-
-    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
-      <div class="mobile-nav-list">
-        <a href="#projects" class="mobile-nav-link">Case Studies</a>
-        <a href="#research" class="mobile-nav-link">ParametriGraph (CAD Compiler &amp; IR)</a>
-        <a href="#skills" class="mobile-nav-link">Technical Proficiencies</a>
-        <a href="#about" class="mobile-nav-link">Background &amp; Lab Appointments</a>
-        <a href="assets/Pablo_de_la_Torre_CV.pdf" target="_blank" rel="noopener noreferrer" class="mobile-nav-link">Download CV (PDF)</a>
-        <a href="mailto:pablodelatorrearagon@gmail.com" class="mobile-nav-link mobile-nav-link--accent">Contact via Email</a>
-      </div>
-    </nav>
   </header>
 
-  <main id="main-content">
-    <!-- Hero Section -->
-    <section class="max-w-6xl mx-auto px-6 pt-16 sm:pt-20 pb-16">
-      <div class="grid items-center gap-12 lg:grid-cols-[1.3fr_0.7fr]">
-        <div class="max-w-3xl">
-          <!-- Recruiter 30-Second Heuristic Status Badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-blue-50 text-blue-900 border border-blue-200 mb-6 shadow-xs">
-            <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse" aria-hidden="true"></span>
-            <span>Open to Hardware / Industrial Product Design &amp; CAD Automation / KBE Roles &amp; Internships</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-950 mb-6 leading-[1.08]">
-            Industrial Design &amp; Product Development Engineer specializing in Hardware DFM &amp; Formal CAD Automation.
-          </h1>
-
-          <p class="text-lg text-slate-700 mb-8 leading-relaxed max-w-2xl font-normal">
-            Final-year engineering student in <strong>B.S. in Industrial Design and Product Development Engineering</strong> (<em>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</em>) at <strong>Escuela Superior de Ingeniería (ESI), Universidad de Cádiz</strong> (graduating July 2027; admitted to Master's 2027/2028). I engineer production hardware systems and <strong>ParametriGraph</strong>, a formal CAD compiler and spatial B-Rep verification pipeline for SolidWorks.
-          </p>
-
-          <!-- Touch-friendly Action Buttons (>=48px touch targets) -->
-          <div class="flex flex-wrap gap-3 items-center font-mono text-sm">
-            <a href="#projects" class="min-h-[48px] px-5 py-3 bg-slate-900 text-white rounded-xl hover:bg-slate-800 transition-all font-sans font-semibold shadow-sm inline-flex items-center gap-2">
-              <span>Explore Case Studies</span>
-              <span aria-hidden="true">&darr;</span>
-            </a>
-            <a href="assets/Pablo_de_la_Torre_CV.pdf" target="_blank" rel="noopener noreferrer" class="cv-cta-btn font-sans text-sm shadow-xs">
-              <span>Download CV (PDF)</span>
-            </a>
-            <a href="https://www.linkedin.com/in/pablodlta/" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-4 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
-              <svg class="w-4 h-4 fill-current text-blue-700" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-              <span>LinkedIn</span>
-            </a>
-            <a href="https://github.com/pablodlta" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-4 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
-              <span>GitHub</span>
-            </a>
-            <a href="mailto:pablodelatorrearagon@gmail.com" class="min-h-[48px] px-4 py-3 border border-slate-300 bg-white text-slate-800 rounded-xl hover:bg-slate-100 hover:text-slate-950 transition font-sans font-semibold inline-flex items-center gap-2 shadow-xs">
-              <svg class="w-4 h-4 fill-none stroke-current stroke-2 text-slate-700" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-              <span>Email</span>
-            </a>
-          </div>
+  <main id="main">
+    <section class="intro">
+      <div class="wrap">
+        <h1>Pablo de la Torre Aragón</h1>
+        <div class="prose">
+          <p class="lead">Estudiante de último curso de Ingeniería en Diseño Industrial y Desarrollo del Producto en la Universidad de Cádiz. En el grupo de investigación GOAL desarrollo mi TFG: un compilador que construye piezas de SolidWorks a partir de una descripción en texto.</p>
+          <p class="muted">Empecé en septiembre de 2026 sin experiencia en desarrollo de software y no escribo el código a mano: dirijo agentes de IA y compruebo cada resultado. Quiero llevar este método a la ingeniería industrial para entrar en procesos que no conozco, aprenderlos y automatizar lo que se pueda comprobar.</p>
         </div>
-
-        <!-- Hardware Spec Profile Dashboard -->
-        <div class="relative">
-          <div class="absolute -inset-2 bg-gradient-to-br from-blue-100 via-slate-200 to-slate-300 blur-xl rounded-3xl opacity-70" aria-hidden="true"></div>
-          <div class="relative bg-white border border-slate-200 rounded-3xl shadow-sm p-6 sm:p-7">
-            <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
-              <span class="font-mono text-xs uppercase tracking-wider text-slate-700 font-semibold">Engineering Profile</span>
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2.5 py-1 text-xs font-mono font-medium">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                Graduating July 2027
-              </span>
-            </div>
-
-            <div class="space-y-4 text-xs font-mono">
-              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-                <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-semibold">Dual Specialization</span>
-                <span class="text-sm font-sans font-bold text-slate-900 mt-1 block">Hardware DFM / LCA &amp; ParametriGraph CAD IR</span>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3 text-slate-800">
-                <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">CAD Engines</span>
-                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">SolidWorks / CATIA</p>
-                </div>
-                <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">DFM &amp; Regulatory</span>
-                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">CE / ISO / LCA</p>
-                </div>
-                <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">AI &amp; CAD IR</span>
-                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">ParametriGraph / MCP</p>
-                </div>
-                <div class="rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
-                  <span class="text-slate-600 uppercase text-[11px] tracking-wider block font-medium">Languages</span>
-                  <p class="mt-1 font-semibold text-slate-900 text-xs font-mono">ES (Native) / EN (C1-Aptis)</p>
-                </div>
-              </div>
-
-              <div class="pt-2 text-[11px] text-slate-600 flex items-center justify-between border-t border-slate-100">
-                <span>Spain / EU Remote &bull; Open to Relocation</span>
-                <span class="text-slate-700 font-semibold">EU Citizen &bull; FR (A2) / DE (A1)</span>
-              </div>
-            </div>
-          </div>
+        <div class="actions">
+          <a class="button" href="assets/Pablo_de_la_Torre_CV.pdf">Descargar CV (PDF)</a>
+          <a href="mailto:pablodelatorrearagon@gmail.com">pablodelatorrearagon@gmail.com</a>
         </div>
       </div>
     </section>
 
-    <!-- Featured Engineering Projects Section -->
-    <section id="projects" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-200">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-slate-600 font-bold mb-2">Portfolio Evidence</p>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-950">Featured Engineering Case Studies</h2>
+    <section id="tfg">
+      <div class="wrap">
+        <h2>Trabajo fin de grado</h2>
+        <div class="prose">
+          <p>Una pieza de SolidWorks se construye con una secuencia de operaciones: croquis, extrusiones, revoluciones, cortes y redondeos. Mi TFG escribe esa secuencia en un formato de texto, una representación intermedia (IR), que un programa puede leer, comprobar y generar. La IA me ayuda a construir la herramienta, pero la herramienta no usa IA: la misma descripción tiene que dar siempre la misma pieza.</p>
         </div>
-        <span class="font-mono text-xs text-slate-600 bg-slate-100 px-3 py-1 rounded-full border border-slate-200 font-medium">
-          5 Verified Hardware Cases
-        </span>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <figure class="pipeline" aria-label="Del modelo de SolidWorks al IR y de vuelta a SolidWorks">
+          <div class="node"><strong>Pieza original</strong><span>.SLDPRT</span></div>
+          <div class="edge"><span class="arrow" aria-hidden="true">→</span>descompilador</div>
+          <div class="node"><strong>Representación intermedia</strong><span>IR en JSON</span></div>
+          <div class="edge"><span class="arrow" aria-hidden="true">→</span>compilador</div>
+          <div class="node"><strong>Pieza reconstruida</strong><span>.SLDPRT</span></div>
+          <figcaption class="pipeline-notes">
+            <p><strong>Antes de compilar,</strong> un validador revisa el IR. Si está mal formado, no llega a SolidWorks.</p>
+            <p><strong>Después de compilar,</strong> la pieza reconstruida se compara con la original.</p>
+          </figcaption>
+        </figure>
 
-        <!-- ================= CARD 1: ParametriGraph (Dec 2026) ================= -->
-        <article id="research" class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between">
-          <!-- Interactive 4-Layer Architecture Diagram Preview (High Contrast) -->
-          <div class="relative w-full h-56 bg-slate-900 border-b border-slate-200 overflow-hidden flex flex-col justify-center items-center p-4">
-            <svg class="w-full h-full max-h-44 text-slate-200" viewBox="0 0 460 160" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ParametriGraph 4-Layer Formal CAD Compiler and Spatial Comparator Architecture">
-              <!-- Node 1: Feature Graph IR -->
-              <rect x="8" y="52" width="100" height="56" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.8"/>
-              <text x="58" y="72" fill="#ffffff" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Feature Graph IR</text>
-              <text x="58" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">0.7.2-draft (36 Nodes)</text>
-              <text x="58" y="99" fill="#38bdf8" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">L-Attributed Grammar</text>
-
-              <!-- Arrow 1 -->
-              <line x1="108" y1="80" x2="121" y2="80" stroke="#38bdf8" stroke-width="2" stroke-dasharray="2 2"/>
-              <polygon points="125,80 118,77 118,83" fill="#38bdf8"/>
-
-              <!-- Node 2: pycompiler -->
-              <rect x="125" y="52" width="102" height="56" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
-              <text x="176" y="72" fill="#ffffff" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">pycompiler</text>
-              <text x="176" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">ir_schema + Lifter</text>
-              <text x="176" y="99" fill="#a5b4fc" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Zero COM on Invalid IR</text>
-
-              <!-- Arrow 2 -->
-              <line x1="227" y1="80" x2="240" y2="80" stroke="#818cf8" stroke-width="2" stroke-dasharray="2 2"/>
-              <polygon points="244,80 237,77 237,83" fill="#818cf8"/>
-
-              <!-- Node 3: C# STA Host -->
-              <rect x="244" y="52" width="98" height="56" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-              <text x="293" y="72" fill="#ffffff" font-size="9.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">C# STA Host</text>
-              <text x="293" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">.NET 4.8 / COM</text>
-              <text x="293" y="99" fill="#34d399" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">Quarantine Safety</text>
-
-              <!-- Arrow 3 -->
-              <line x1="342" y1="80" x2="355" y2="80" stroke="#34d399" stroke-width="2" stroke-dasharray="2 2"/>
-              <polygon points="359,80 352,77 352,83" fill="#34d399"/>
-
-              <!-- Node 4: SolidWorks + Spatial Comparator -->
-              <rect x="359" y="52" width="93" height="56" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
-              <text x="405" y="72" fill="#ffffff" font-size="9" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">SW + Corrección</text>
-              <text x="405" y="86" fill="#e2e8f0" font-size="7.2" font-family="JetBrains Mono" font-weight="500" text-anchor="middle">B-Rep + CE-ESPACIAL-1</text>
-              <text x="405" y="99" fill="#fbbf24" font-size="7.2" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">&delta; = 10 &mu;m Verified</text>
-
-              <!-- Status header badge inside SVG with high contrast -->
-              <rect x="65" y="10" width="330" height="26" rx="13" fill="#020617" stroke="#38bdf8" stroke-width="1.2"/>
-              <text x="230" y="27" fill="#38bdf8" font-size="9" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">● PARAMETRIGRAPH: FORMAL CAD IR &amp; SPATIAL ENGINE</text>
-            </svg>
-
-            <!-- Tech floating tags -->
-            <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10" aria-label="Technology Stack Tags">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950/95 text-sky-300 border border-slate-700 shadow-xs font-medium">
-                Feature Graph IR 0.7.2
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950/95 text-emerald-300 border border-slate-700 shadow-xs font-medium">
-                C# .NET 4.8 STA + MCP
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950/95 text-amber-300 border border-slate-700 shadow-xs font-medium">
-                Springer LNCS Draft
-              </span>
-            </div>
+        <dl class="parts">
+          <div>
+            <dt>Representación intermedia</dt>
+            <dd>Describe la pieza operación a operación, con sus parámetros y las referencias entre operaciones.</dd>
           </div>
-
-          <div class="p-6">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-2">
-              <span class="font-semibold text-slate-700">TFG RESEARCH &bull; GOAL LAB (TIC-259)</span>
-              <time datetime="2026-12">DECEMBER 2026</time>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-950 mb-2">ParametriGraph: Formal CAD Compiler, IR &amp; Spatial Comparator</h3>
-
-            <!-- 30-Second Recruiter Heuristic Badges -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-4 text-[11px] font-mono">
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Automated Suite</span>
-                <strong>4,400+ Tests Pass</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">87-Part Corpus</span>
-                <strong>87/87 Snapshot v3.0</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Spatial Criterion</span>
-                <strong>CE-ESPACIAL-1 (&delta;=10&mu;m)</strong>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-700 mb-3 leading-relaxed font-normal">
-              Dual-repository CAD engineering ecosystem (<strong>Core</strong> &amp; <strong>Corrección</strong>, GNU AGPLv3, originally derived from <a href="https://github.com/eyfel/mcp-server-solidworks" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-semibold font-mono text-xs">eyfel/mcp-server-solidworks</a>). Compiles and extracts SolidWorks models via a formal <strong>Feature Graph IR (0.7.2-draft, 36 node types)</strong> governed by a two-pass L-attributed grammar (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">ir_schema.validate</code>) that guarantees zero COM calls on invalid IR, and verifies B-Rep geometry at <strong>&delta; = 10 &mu;m</strong> without deciding on volume alone.
-            </p>
-
-            <div class="repo-pill-row">
-              <a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="repo-pill">
-                <span>parametrigraph-core &rarr;</span>
-              </a>
-              <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="repo-pill">
-                <span>parametrigraph-correccion &rarr;</span>
-              </a>
-            </div>
-
-            <!-- Semantic Engineering Specs -->
-            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mt-3 mb-4 font-mono text-center">
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">AUTOMATED TESTS</dt>
-                <dd class="text-sm font-bold text-slate-900">4,400+ Pass</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">CORPUS REBUILD</dt>
-                <dd class="text-sm font-bold text-slate-900">54/68 (87 Parts)</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">MUTATION ORACLE</dt>
-                <dd class="text-sm font-bold text-slate-900">0/192,810 Missed</dd>
-              </div>
-            </dl>
+          <div>
+            <dt>Compilador</dt>
+            <dd>Lee el IR y construye la pieza en SolidWorks. Está hecho en Python, con un servicio en C# (.NET) que controla SolidWorks mediante su API COM.</dd>
           </div>
-
-          <div class="p-6 pt-0 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center">
-            <span class="text-xs font-mono text-slate-600 font-medium">Formal IR, 87-Part Corpus &amp; LNCS Paper</span>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="kbe-dialog"
-              onclick="openHardwareDialog('kbe-dialog', this)"
-              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 py-2.5 text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors">
-              <span>View In-Depth Technical Case</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
+          <div>
+            <dt>Descompilador</dt>
+            <dd>Abre una pieza existente, lee su árbol de operaciones y escribe su IR.</dd>
           </div>
-        </article>
-
-        <!-- ================= CARD 2: Koky Cosmetic Dispenser ================= -->
-        <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between">
-          <!-- Visual Media Container -->
-          <div class="relative w-full h-56 bg-slate-100 border-b border-slate-200 overflow-hidden">
-            <picture>
-              <source srcset="assets/img/koky-render-main.webp" type="image/webp">
-              <img src="assets/img/koky-render-main.jpg" alt="Koky luxury aluminum cosmetic dispenser CAD rendering" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-            </picture>
-
-            <!-- CMF Floating Indicators -->
-            <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10" aria-label="Color, Material, Finish Specifications">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                Anodized 6061-Al
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                Bead-Blasted (Ra 1.6)
-              </span>
-            </div>
+          <div>
+            <dt>Aplicaciones</dt>
+            <dd>La primera en la que trabajo es un comparador entre la pieza de un alumno y la del profesor. Compara la geometría, la topología, las operaciones y los croquis, empareja los elementos de una pieza con los de la otra y señala en qué se diferencian. Lo pruebo con piezas de nivel de examen.</dd>
           </div>
+        </dl>
 
-          <div class="p-6">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-2">
-              <span class="font-semibold text-slate-700">PACKAGING & MECHANISMS</span>
-              <time datetime="2025-05">MAY 2025</time>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-950 mb-2">Koky: Luxury Pet Care Dispenser</h3>
-
-            <!-- 30-Second Recruiter Heuristic Badges -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-4 text-[11px] font-mono">
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Primary Tooling</span>
-                <strong>CATIA V5 GSD + SW</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Manufacturing</span>
-                <strong>Deep Drawing + CNC</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Validation</span>
-                <strong>FDM Functional Prints</strong>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-700 mb-4 leading-relaxed font-normal">
-              Engineered an impact-resistant, deep-drawn aluminum container featuring a threadless friction-fit retention ring, paired with secondary pulp packaging compliant with ISO 3394 palletization standards.
-            </p>
-
-            <!-- Semantic Data Breakdown (Contrast Compliant: >= 4.5:1 ratio) -->
-            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mb-4 font-mono text-center">
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">VOLUME</dt>
-                <dd class="text-sm font-bold text-slate-900">150 ml</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">WALL THICKNESS</dt>
-                <dd class="text-sm font-bold text-slate-900">0.8 mm</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">EPAL CAPACITY</dt>
-                <dd class="text-sm font-bold text-slate-900">84 units</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="p-6 pt-0 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center">
-            <span class="text-xs font-mono text-slate-600 font-medium">FDM Prototypes & 2D Tooling</span>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="koky-dialog"
-              onclick="openHardwareDialog('koky-dialog', this)"
-              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 py-2.5 text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors">
-              <span>Review Case Study</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- ================= CARD 3: AeroStream Modular Eco-Blender ================= -->
-        <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between">
-          <!-- Visual Media Container -->
-          <div class="relative w-full h-56 bg-slate-100 border-b border-slate-200 overflow-hidden">
-            <picture>
-              <source srcset="assets/img/aerostream-concept-hero.jpg" type="image/jpeg">
-              <img src="assets/img/aerostream-concept-hero.jpg" alt="AeroStream modular blender system technical concept and exploded assembly" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-            </picture>
-
-            <!-- CMF Floating Indicators -->
-            <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10" aria-label="Color, Material, Finish Specifications">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                Al 6061 Die-Cast
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                PEEK Gear Coupling
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                Tritan™ Renew
-              </span>
-            </div>
-          </div>
-
-          <div class="p-6">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-2">
-              <span class="font-semibold text-slate-700">ECO-DESIGN & PRODUCT ENGINEERING</span>
-              <time datetime="2026">2026</time>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-950 mb-2">AeroStream: Modular Eco-Blender System</h3>
-
-            <!-- 30-Second Recruiter Heuristic Badges -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-4 text-[11px] font-mono">
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Primary Tooling</span>
-                <strong>SolidWorks + FEA</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Manufacturing</span>
-                <strong>Die Casting + ISBM</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Validation</span>
-                <strong>-42% Carbon (SW LCA)</strong>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-700 mb-4 leading-relaxed font-normal">
-              Electro-mechanical blender engineered under strict Apple eco-design guidelines. Features a 1.5-turn twist-and-lock safety docking interface, PEEK thermal transmission core, and 100% plastic-free packaging.
-            </p>
-
-            <!-- Semantic Specs -->
-            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mb-4 font-mono text-center">
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">JAR CLEARANCE</dt>
-                <dd class="text-sm font-bold text-slate-900">110 mm (P95)</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">FASTENERS</dt>
-                <dd class="text-sm font-bold text-slate-900">M4 DFD Reversible</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">BLADE FINISH</dt>
-                <dd class="text-sm font-bold text-slate-900">PVD DLC (&gt;2500 HV)</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="p-6 pt-0 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center">
-            <span class="text-xs font-mono text-slate-600 font-medium">13 ISO/DIN Sheets & SolidWorks LCA</span>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="aerostream-dialog"
-              onclick="openHardwareDialog('aerostream-dialog', this)"
-              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 py-2.5 text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors">
-              <span>Review DFM Case Study</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- ================= CARD 4: UCAchew Ethological Dog Toy ================= -->
-        <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between">
-          <!-- Visual Media Container -->
-          <div class="relative w-full h-56 bg-slate-100 border-b border-slate-200 overflow-hidden">
-            <picture>
-              <source srcset="assets/img/ucachew-hero-render.webp" type="image/webp">
-              <img src="assets/img/ucachew-drawing.jpg" alt="UCAchew canine toy CAD render and blow mold architecture" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-            </picture>
-
-            <!-- CMF Floating Indicators -->
-            <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10" aria-label="Color, Material, Finish Specifications">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                Aliphatic Ether TPU
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                Shore A80 / EN 71-3
-              </span>
-            </div>
-          </div>
-
-          <div class="p-6">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-2">
-              <span class="font-semibold text-slate-700">MATERIALS & DFM TOOLING</span>
-              <time datetime="2025">2025</time>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-950 mb-2">UCAchew: Biomechanical Canine Toy</h3>
-
-            <!-- 30-Second Recruiter Heuristic Badges -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-4 text-[11px] font-mono">
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Primary Tooling</span>
-                <strong>Ashby Multi-Objective</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Manufacturing</span>
-                <strong>Extrusion Blow Molding</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Validation</span>
-                <strong>235–328 PSI Bite Tested</strong>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-700 mb-4 leading-relaxed font-normal">
-              Biomechanical mastication device engineered via Ashby chart screening. Replaced natural rubber and toxic nylon with an elastic, tear-resistant TPU formulation featuring a uniform 5 mm wall hollow structure.
-            </p>
-
-            <!-- Semantic Specs -->
-            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mb-4 font-mono text-center">
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">TEAR STRENGTH</dt>
-                <dd class="text-sm font-bold text-slate-900">&gt; 85 kN/m</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">WALL THICKNESS</dt>
-                <dd class="text-sm font-bold text-slate-900">5.0 mm Uniform</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">SAFETY STANDARD</dt>
-                <dd class="text-sm font-bold text-slate-900">EN 71-3 / FDA</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="p-6 pt-0 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center">
-            <span class="text-xs font-mono text-slate-600 font-medium">Ashby Charts & Mold Tooling Data</span>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="ucachew-dialog"
-              onclick="openHardwareDialog('ucachew-dialog', this)"
-              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 py-2.5 text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors">
-              <span>Review Materials Study</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
-        <!-- ================= CARD 5: Modular Flat-Pack Divider ================= -->
-        <article class="group bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-md transition-all flex flex-col justify-between">
-          <!-- Visual Media Container -->
-          <div class="relative w-full h-56 bg-slate-100 border-b border-slate-200 overflow-hidden">
-            <picture>
-              <source srcset="assets/img/flatpack-poster-master.webp" type="image/webp">
-              <img src="assets/img/flatpack-technical-drawing.webp" alt="Modular flat-pack partition system in domestic interior setting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
-            </picture>
-
-            <!-- CMF Floating Indicators -->
-            <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5 z-10" aria-label="Color, Material, Finish Specifications">
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                FSC Birch Plywood
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                6063-T6 Al Extrusion
-              </span>
-              <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono bg-white/95 backdrop-blur-sm border border-slate-300 text-slate-900 shadow-xs font-medium">
-                360° Kinematics
-              </span>
-            </div>
-          </div>
-
-          <div class="p-6">
-            <div class="flex items-center justify-between text-xs font-mono text-slate-600 mb-2">
-              <span class="font-semibold text-slate-700">MODULAR FURNITURE & KINEMATICS</span>
-              <time datetime="2025-11">NOV 2025</time>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-950 mb-2">Modular Flat-Pack Divider & Telework System</h3>
-
-            <!-- 30-Second Recruiter Heuristic Badges -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 mb-4 text-[11px] font-mono">
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Primary Tooling</span>
-                <strong>CATIA V5 + SolidWorks</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Manufacturing</span>
-                <strong>Al Extrusion + CNC Routing</strong>
-              </div>
-              <div class="bg-slate-100 text-slate-800 px-2 py-1 rounded border border-slate-200">
-                <span class="text-slate-600 block text-[10px] uppercase">Logistics</span>
-                <strong>Zero-Slack EPAL 1 Fit</strong>
-              </div>
-            </div>
-
-            <p class="text-sm text-slate-700 mb-4 leading-relaxed font-normal">
-              Compact domestic telework partition featuring custom dual-profile extruded aluminum hinges with continuous 360° articulation, CNC keyhole accessory matrices, and 5-layer flat-pack packaging.
-            </p>
-
-            <!-- Semantic Specs -->
-            <dl class="grid grid-cols-3 gap-2 py-3 px-3 bg-slate-100/80 rounded-xl border border-slate-200 mb-4 font-mono text-center">
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">KINEMATICS</dt>
-                <dd class="text-sm font-bold text-slate-900">360° Continuous</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">DESK CAPACITY</dt>
-                <dd class="text-sm font-bold text-slate-900">800x400 mm (63°)</dd>
-              </div>
-              <div>
-                <dt class="block text-[11px] font-semibold text-slate-600">CARTON SIZE</dt>
-                <dd class="text-sm font-bold text-slate-900">660x920x574 mm</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="p-6 pt-0 border-t border-slate-100 bg-slate-50/50 flex justify-between items-center">
-            <span class="text-xs font-mono text-slate-600 font-medium">Full 2D Orthographics & Focus Group Data</span>
-            <button
-              type="button"
-              aria-haspopup="dialog"
-              aria-controls="flatpack-dialog"
-              onclick="openHardwareDialog('flatpack-dialog', this)"
-              class="inline-flex items-center gap-1.5 min-h-[48px] px-4 py-2.5 text-sm font-semibold text-blue-700 hover:text-blue-900 transition-colors">
-              <span>Review Kinematics Study</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </div>
-        </article>
-
+        <p class="note">El código del TFG es privado. Puedo enseñarlo funcionando en una entrevista.</p>
       </div>
     </section>
 
-    <!-- Additional Engineering Case Studies Section -->
-    <section class="max-w-6xl mx-auto px-6 py-12 border-t border-slate-200">
-      <div class="mb-8">
-        <p class="font-mono text-xs uppercase tracking-widest text-slate-600 font-bold mb-2">Expanded Rigor</p>
-        <h3 class="text-2xl font-bold tracking-tight text-slate-950">Additional Engineering & Sustainability Studies</h3>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono text-xs">
-        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs hover:border-slate-400 transition">
-          <span class="text-[10px] text-blue-700 font-bold uppercase tracking-wider block mb-1">Human Factors & Ergonomics</span>
-          <h4 class="text-base font-bold text-slate-900 font-sans mb-2">Train Station Access Gate Ergonomic Analysis</h4>
-          <p class="text-slate-700 leading-relaxed font-sans text-xs mb-3">
-            Anthropometric barrier analysis across P5 female to P95 male percentiles. Investigated turnstile pass clearance, validation sensor elevation (1050 mm), and universal accessibility.
-          </p>
-          <div class="text-[11px] text-slate-600 border-t border-slate-100 pt-2 flex justify-between">
-            <span>ESI Mechanical Dept.</span>
-            <span>Anthropometry</span>
-          </div>
+    <section id="metodo">
+      <div class="wrap">
+        <h2>Cómo trabajo con IA</h2>
+        <div class="prose">
+          <p>Un agente de IA es un programa basado en un modelo de lenguaje, como Claude o Gemini, que recibe una tarea y la hace por su cuenta. Trato a estos agentes como un equipo que produce mucho y que se equivoca con mucha seguridad. Por eso no acepto nada que no se haya comprobado. No empecé así: cada regla salió de un fallo concreto.</p>
+          <p>En septiembre de 2026 pedía a la IA que generara la pieza directamente. Una placa salía bien, pero un eje salía diez veces más grande y una brida, con las posiciones mal. Decidí que la IA no haría la pieza, sino un compilador determinista, cuyo resultado sí se puede comprobar. En octubre repartí el trabajo entre agentes de distintos proveedores. Sus informes decían «certificado» y mis comprobaciones a mano no coincidían. En noviembre puse las reglas por escrito, y así trabajo desde entonces:</p>
+          <ol class="steps">
+            <li><strong>Encargo.</strong> Antes de cada tarea defino qué hay que hacer y con qué criterio se da por buena.</li>
+            <li><strong>Autor.</strong> Un agente hace el trabajo en una sesión propia, separada de la del revisor.</li>
+            <li><strong>Revisión independiente.</strong> Otro agente lo revisa e intenta romperlo. No ha visto cómo se hizo el trabajo y a menudo es de otro proveedor.</li>
+            <li><strong>Comprobación.</strong> También desconfío del revisor: cada fallo grave que señala se reproduce en una ejecución real antes de darlo por cierto.</li>
+            <li><strong>Decisión.</strong> Nadie acepta su propio trabajo. Si tras tres rondas de revisión y corrección no hay acuerdo, decido yo. Nada se integra en el proyecto sin pruebas y sin mi aprobación.</li>
+          </ol>
         </div>
 
-        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs hover:border-slate-400 transition">
-          <span class="text-[10px] text-emerald-700 font-bold uppercase tracking-wider block mb-1">LCA & SolidWorks Simulation</span>
-          <h4 class="text-base font-bold text-slate-900 font-sans mb-2">Kinetic Mechanism Life Cycle Assessment</h4>
-          <p class="text-slate-700 leading-relaxed font-sans text-xs mb-3">
-            In-depth component-by-component environmental footprint analysis using SolidWorks Sustainability. Measured carbon equivalent, acid rain precursors, and water eutrophication across materials.
-          </p>
-          <div class="text-[11px] text-slate-600 border-t border-slate-100 pt-2 flex justify-between">
-            <span>SW Sustainability</span>
-            <span>Eco-Design</span>
+        <h3 class="subhead">Principios del método</h3>
+        <dl class="parts">
+          <div>
+            <dt>El criterio no se mueve</dt>
+            <dd>Se fija antes de medir. No se bajan tolerancias ni se quitan los casos difíciles para que algo pase. Si un criterio no se cumple, no se reinterpreta: lo decido yo.</dd>
           </div>
-        </div>
+          <div>
+            <dt>Arreglar la causa</dt>
+            <dd>Cuando el mismo tipo de fallo aparece varias veces, dejo de pedir arreglos caso a caso y pido una propiedad que se compruebe sobre todas las piezas.</dd>
+          </div>
+          <div>
+            <dt>Separar lo comprobado de lo supuesto</dt>
+            <dd>Al investigar la API de SolidWorks, cada dato se marcó como documentado, comprobado o inferido. Lo que falla también se cuenta como resultado.</dd>
+          </div>
+          <div>
+            <dt>Todo por escrito</dt>
+            <dd>Cada tarea deja por escrito el encargo, la entrega, la revisión y la reproducción de los fallos. Las decisiones van numeradas. Cada noche queda un traspaso para que la sesión de IA del día siguiente empiece sabiendo lo que hay.</dd>
+          </div>
+          <div>
+            <dt>Medir el método</dt>
+            <dd>Apunto quién hace cada tarea, quién la revisa, qué encuentra y lo que cuesta, y ajusto la forma de trabajar. Con pocos casos, lo trato como una observación y no como una medida.</dd>
+          </div>
+          <div>
+            <dt>Proporción y seguridad</dt>
+            <dd>La revisión es más profunda cuanto mayor es el riesgo: revisarlo todo con el máximo rigor es contraproducente. Nada se borra: lo que sobra va a una papelera con un registro de su contenido.</dd>
+          </div>
+        </dl>
 
-        <div class="p-5 bg-white border border-slate-200 rounded-2xl shadow-2xs hover:border-slate-400 transition">
-          <span class="text-[10px] text-purple-700 font-bold uppercase tracking-wider block mb-1">Circular Merchandise</span>
-          <h4 class="text-base font-bold text-slate-900 font-sans mb-2">Festival Accessory Eco-Design System</h4>
-          <p class="text-slate-700 leading-relaxed font-sans text-xs mb-3">
-            Closed-loop festival merchandising accessory designed for mono-material recycling, toolless disassembly, and optimized supply-chain logistics.
-          </p>
-          <div class="text-[11px] text-slate-600 border-t border-slate-100 pt-2 flex justify-between">
-            <span>DFD & Circularity</span>
-            <span>Fasteners</span>
-          </div>
+        <div class="prose">
+          <p class="after-parts">He aplicado el mismo método a la búsqueda bibliográfica y a la preparación de documentación científica. Solo se cita lo que alguien ha leído entero, y cada afirmación lleva su fuente. Un agente de otro proveedor, que no ha visto cómo se escribió, la revisa como lo haría el tribunal.</p>
+          <p>El método no supone que la IA acierte; existe porque se equivoca. Tiene un coste en documentación y en uso de los modelos, por ello trabajo buscando la optimización del flujo. Con él he sacado adelante un proyecto de software sin escribir código a mano y sin conocer antes la API de SolidWorks. En una empresa quiero hacer lo mismo: entrar en un proceso que no conozco, aprenderlo y automatizar las partes cuyo resultado se puede comprobar.</p>
         </div>
       </div>
     </section>
 
-    <!-- Technical Proficiencies Section -->
-    <section id="skills" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-200">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-slate-600 font-bold mb-2">Capabilities</p>
-          <h2 class="text-3xl font-extrabold tracking-tight text-slate-950">Technical Proficiencies & Tooling</h2>
-        </div>
-        <span class="font-mono text-xs text-slate-600">Hardware Design &bull; Computational CAD &bull; ISO / ASME / WCAG 2.1 AA</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 font-mono text-xs">
-        <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-2xs">
-          <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 flex items-center justify-center font-bold mb-3">3D</div>
-          <h4 class="font-bold text-slate-900 mb-3 font-sans text-sm">CAD & Geometric Modeling</h4>
-          <ul class="space-y-2 text-slate-700">
-            <li class="flex items-start gap-1.5"><span class="text-blue-600">✓</span> <span>SolidWorks Parametric Surfacing</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-blue-600">✓</span> <span>CATIA V5 Part & Assembly</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-blue-600">✓</span> <span>AutoCAD 2D (ISO / DIN Ortho)</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-blue-600">✓</span> <span>GD&T (ISO 1101 / ASME Y14.5)</span></li>
-          </ul>
-        </div>
-
-        <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-2xs">
-          <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold mb-3">DFM</div>
-          <h4 class="font-bold text-slate-900 mb-3 font-sans text-sm">Manufacturing &amp; Tooling</h4>
-          <ul class="space-y-2 text-slate-700">
-            <li class="flex items-start gap-1.5"><span class="text-emerald-600">✓</span> <span>Design for Manufacturing (DFM) Guidelines</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-emerald-600">✓</span> <span>Additive Mfg (FDM 3D Printing &amp; Finishing)</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-emerald-600">✓</span> <span>2D Technical Drawings &amp; ISO Tolerancing</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-emerald-600">✓</span> <span>Assembly &amp; Functional Testing</span></li>
-          </ul>
-        </div>
-
-        <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-2xs">
-          <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-700 flex items-center justify-center font-bold mb-3">CMF</div>
-          <h4 class="font-bold text-slate-900 mb-3 font-sans text-sm">Hardware UX, CMF & Testing</h4>
-          <ul class="space-y-2 text-slate-700">
-            <li class="flex items-start gap-1.5"><span class="text-purple-600">✓</span> <span>FDM / SLA Additive Prototyping</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-purple-600">✓</span> <span>CMF Specifications (VDI / Ra)</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-purple-600">✓</span> <span>Ergonomic Mockups & Grip Levers</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-purple-600">✓</span> <span>Tolerance Stack-up (Worst-Case)</span></li>
-          </ul>
-        </div>
-
-        <div class="p-6 bg-white border border-slate-200 rounded-2xl shadow-2xs">
-          <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold mb-3">IR</div>
-          <h4 class="font-bold text-slate-900 mb-3 font-sans text-sm">ParametriGraph, KBE &amp; CAD Systems</h4>
-          <ul class="space-y-2 text-slate-700">
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Feature Graph IR &amp; L-Attributed Grammar</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Model Context Protocol (MCP) &amp; Python</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>C# .NET 4.8 STA COM Interop</span></li>
-            <li class="flex items-start gap-1.5"><span class="text-amber-600">✓</span> <span>Automated B-Rep Verification (&delta; = 10 &mu;m)</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-200">
-      <div class="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-start">
-        <div>
-          <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+    <section id="experiencia">
+      <div class="wrap">
+        <h2>Experiencia</h2>
+        <ul class="jobs">
+          <li>
+            <div class="when">Noviembre de 2026</div>
             <div>
-              <p class="font-mono text-xs uppercase tracking-widest text-slate-600 font-bold mb-2">Profile & Rationale</p>
-              <h2 class="text-3xl font-extrabold tracking-tight text-slate-950">Engineering Rigor & Philosophy</h2>
+              <h3>Conferencia invitada sobre IA</h3>
+              <p class="org">Escuela Superior de Ingeniería, Universidad de Cádiz</p>
+              <ul>
+                <li>«Inteligencia artificial en ingeniería: agentes LLM, aplicaciones reales y sus limitaciones». El 4 de noviembre, dos horas, dentro de las Actividades de Orientación Académica y Profesional de la Escuela.</li>
+                <li>Presenté como caso práctico el desarrollo de mi TFG con agentes de IA, con una demostración en directo del compilador y del comparador. Aconsejé comprobar lo que dice la IA, y parar, recapitular y documentar.</li>
+              </ul>
             </div>
-            <span class="font-mono text-xs text-slate-600">Background</span>
-          </div>
+          </li>
+          <li>
+            <div class="when">2026 – actualidad</div>
+            <div>
+              <h3>Prácticas curriculares de investigación</h3>
+              <p class="org">Grupo GOAL (TIC-259), Escuela Superior de Ingeniería, Universidad de Cádiz</p>
+              <ul>
+                <li>Desarrollo de mi TFG: un compilador y un descompilador de piezas de SolidWorks.</li>
+                <li>Diseño del método de trabajo con agentes de IA que uso en el proyecto.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">Jun. – sept. de 2026</div>
+            <div>
+              <h3>Prácticas extracurriculares en ingeniería industrial</h3>
+              <p class="org">CIVITAS Arquitectura y Urbanismo S.L., Cádiz</p>
+              <ul>
+                <li>Expedientes de marcado CE para líneas de producción: expediente técnico, declaración CE de conformidad e instrucciones, según la Directiva de Máquinas 2006/42/CE y la Directiva de Baja Tensión 2014/35/UE.</li>
+                <li>Evaluación de riesgos mecánicos y eléctricos según EN ISO 12100 y definición de las medidas de seguridad, como enclavamientos.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">2025 – 2026</div>
+            <div>
+              <h3>Alumno colaborador</h3>
+              <p class="org">Grupo SIC (TIC-145), Escuela Superior de Ingeniería, Universidad de Cádiz</p>
+              <ul>
+                <li>Ejercicios en Jupyter Notebook y guías de instalación del entorno para la asignatura de primer curso Introducción a la Programación.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-          <div class="space-y-4 text-slate-700 leading-relaxed text-sm">
-            <p>
-              I am a final-year engineering student completing the <strong>B.S. in Industrial Design and Product Development Engineering</strong> (<em>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</em>) at the <strong>Universidad de Cádiz (Escuela Superior de Ingeniería - ESI)</strong>, graduating in <strong>July 2027</strong> and planning to pursue Master's studies in 2027/2028. My approach is rooted in mechanical precision: every curve must reflect tooling feasibility, every wall thickness must obey cooling kinetics, and every assembly must plan for end-of-life recovery.
-            </p>
-            <p>
-              During Summer 2026, I completed an extracurricular industrial engineering internship where I authored <strong>CE marking conformity dossiers</strong>, technical construction files, and comprehensive safety risk hazard assessments governed by European Directives (including the Machinery Directive 2006/42/EC / EU Regulation 2023/1230 and Low Voltage Directive 2014/35/EU). This direct factory-floor and regulatory compliance experience taught me that great design lives in the tolerances.
-            </p>
-            <p>
-              Simultaneously, for my Bachelor's Thesis (<em>TFG</em>) I architect <strong>ParametriGraph</strong> (<a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-mono text-xs">parametrigraph-core</a> &amp; <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-mono text-xs">parametrigraph-correccion</a>): a formal Feature Graph IR compiler, SolidWorks snapshot extractor, C# STA COM host, and descriptive spatial comparator (<code class="px-1.5 py-0.5 rounded bg-slate-100 font-mono text-xs">CE-ESPACIAL-1</code> at &delta; = 10 &mu;m), accompanied by a Springer LNCS manuscript in preparation on L-attributed CAD IR grammars.
-            </p>
-          </div>
+    <section id="formacion">
+      <div class="wrap">
+        <h2>Formación</h2>
+        <ul class="jobs">
+          <li>
+            <div class="when">Previsto: julio de 2027</div>
+            <div>
+              <h3>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</h3>
+              <p class="org">Escuela Superior de Ingeniería, Universidad de Cádiz, último curso</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">Diciembre de 2026</div>
+            <div>
+              <h3>MOOC on AI for Sustainability, Core Curriculum</h3>
+              <p class="org">University of Luxembourg y Luxembourg AI Factory, 16 horas</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2025 – 2026</div>
+            <div>
+              <h3>Seminario avanzado «El enfoque de la resiliencia local y la justicia global»</h3>
+              <p class="org">XII Escuela de Solidaridad, Universidad de Cádiz, 75 horas (3 ECTS)</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-          <!-- Academic Research & Laboratory Appointments -->
-          <div class="mt-8 pt-6 border-t border-slate-200">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-base font-bold text-slate-950 font-sans">Academic Research &amp; Laboratory Appointments</h3>
-              <span class="text-xs font-mono text-slate-600">Escuela Superior de Ingeniería (ESI, UCA)</span>
-            </div>
+    <section id="proyectos">
+      <div class="wrap">
+        <h2>Proyectos académicos de diseño de producto</h2>
+        <ul class="projects">
+          <li>
+            <figure><a href="assets/img/aerostream-drawing-sheet2.png"><img class="drawing" src="assets/img/aerostream-drawing-sheet2.webp" alt="Plano de conjunto explosionado de la batidora AeroStream" loading="lazy" width="800" height="600"></a></figure>
+            <h3>AeroStream <span class="year">2026</span></h3>
+            <p>Batidora modular con ecodiseño. Análisis de ciclo de vida comparativo, diseño para desmontaje y planos de fabricación con GD&amp;T.</p>
+            <p class="tools">SolidWorks, SolidWorks Sustainability</p>
+          </li>
+          <li>
+            <figure><a href="assets/img/flatpack-technical-drawing.png"><img class="drawing" src="assets/img/flatpack-technical-drawing.webp" alt="Plano de conjunto explosionado de la mampara modular" loading="lazy" width="800" height="600"></a></figure>
+            <h3>Mampara modular desmontable <span class="year">2025</span></h3>
+            <p>Perfil de aluminio extruido que integra la bisagra y tableros de contrachapado mecanizados por CNC.</p>
+            <p class="tools">CATIA V5, SolidWorks</p>
+          </li>
+          <li>
+            <figure><a href="assets/img/koky-proto-assembly.jpg"><img src="assets/img/koky-proto-assembly.webp" alt="Prototipos impresos del envase Koky en cuatro colores" loading="lazy" width="800" height="600"></a></figure>
+            <h3>Koky <span class="year">2025</span></h3>
+            <p>Envase de aluminio embutido, modelado con superficies. Con prototipos impresos a escala real comprobé el agarre y el ajuste a presión de la tapa.</p>
+            <p class="tools">CATIA V5 (GSD), impresión 3D</p>
+          </li>
+          <li>
+            <figure><a href="assets/img/ucachew-ashby-tensile.png"><img class="drawing" src="assets/img/ucachew-ashby-tensile.webp" alt="Diagrama de Ashby de dureza frente a resistencia al desgarro usado para elegir el material de UCAchew" loading="lazy" width="800" height="600"></a></figure>
+            <h3>UCAchew <span class="year">2025</span></h3>
+            <p>Juguete para perros. Selección de material con diagramas de Ashby y propuesta de fabricación por extrusión-soplado.</p>
+            <p class="tools">CES EduPack, SolidWorks</p>
+          </li>
+        </ul>
+      </div>
+    </section>
 
-            <div class="space-y-4">
-              <!-- Appointment 1: GOAL Lab (Curricular Practices) -->
-              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-2xs hover:border-slate-300 transition">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-blue-50 text-blue-700 border border-blue-200">12 ECTS</span>
-                    <h4 class="font-bold text-slate-900 text-sm font-sans">
-                      <a href="https://tic259.uca.es/" target="_blank" rel="noopener noreferrer" class="hover:text-blue-700 underline-offset-2 hover:underline">
-                        GOAL Lab — Group on Optimization and Learning (TIC-259)
-                      </a>
-                    </h4>
-                  </div>
-                  <span class="text-xs font-mono text-slate-600">2026–2027 • Curricular Practices</span>
-                </div>
-                <p class="text-xs text-slate-700 leading-relaxed font-sans">
-                  Undertaking 12 ECTS curricular engineering practices at ESI, UCA aligned directly with my Bachelor’s Thesis (<strong>ParametriGraph</strong>): formalizing a two-pass L-attributed Feature Graph IR (0.7.2-draft), deterministic Python-to-C# STA SolidWorks compilation, and automated spatial B-Rep verification (&delta; = 10 &mu;m) across an 87-part industrial corpus.
-                </p>
-                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-600">
-                  <span>Focus: Automated CAD Synthesis, MCP, KBE &amp; Optimization</span>
-                  <a href="https://tic259.uca.es/" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-semibold">tic259.uca.es &rarr;</a>
-                </div>
-              </div>
+    <section id="competencias">
+      <div class="wrap">
+        <h2>Competencias</h2>
+        <dl class="skills">
+          <div><dt>CAD</dt><dd>SolidWorks, CATIA V5 (Part Design, Assembly Design, Generative Shape Design, Drafting), AutoCAD</dd></div>
+          <div><dt>Ingeniería de producto</dt><dd>Tolerancias y GD&amp;T, selección de materiales, análisis de ciclo de vida, impresión 3D</dd></div>
+          <div><dt>Normativa</dt><dd>Marcado CE, Directiva de Máquinas 2006/42/CE, Directiva de Baja Tensión 2014/35/UE, EN ISO 12100</dd></div>
+          <div><dt>Programación e IA</dt><dd>Python, C#, API de SolidWorks, agentes de IA para desarrollo (Claude Code, Gemini), MCP, modelos locales con Ollama</dd></div>
+          <div><dt>Idiomas</dt><dd>Español (nativo), inglés (C1, Aptis)</dd></div>
+        </dl>
+      </div>
+    </section>
 
-              <!-- Appointment 2: SIC Lab (Student Collaborator) -->
-              <div class="p-4 bg-white border border-slate-200 rounded-xl shadow-2xs hover:border-slate-300 transition">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
-                  <div class="flex items-center gap-2">
-                    <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-purple-50 text-purple-700 border border-purple-200">3 ECTS</span>
-                    <h4 class="font-bold text-slate-900 text-sm font-sans">
-                      <a href="https://tic145.uca.es/" target="_blank" rel="noopener noreferrer" class="hover:text-purple-700 underline-offset-2 hover:underline">
-                        SIC Lab — Sistemas Inteligentes de Computación (TIC-145)
-                      </a>
-                    </h4>
-                  </div>
-                  <span class="text-xs font-mono text-slate-600">2025–2026 • Student Collaborator (Alumno Colaborador)</span>
-                </div>
-                <p class="text-xs text-slate-700 leading-relaxed font-sans">
-                  Collaborated on docent and teaching innovation for the 1st-year engineering course <em>"Introducción a la Programación"</em>. Developed and tested interactive Jupyter Notebook programming problem sets and authored comprehensive setup and environment configuration guides to ensure new students could successfully configure toolchains, compile code, and run diagnostics without friction.
-                </p>
-                <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-slate-600">
-                  <span>Focus: Docent Innovation, Jupyter Notebooks &amp; Toolchain Onboarding</span>
-                  <a href="https://tic145.uca.es/" target="_blank" rel="noopener noreferrer" class="text-purple-700 hover:underline font-semibold">tic145.uca.es &rarr;</a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <aside class="bg-white border border-slate-200 rounded-2xl p-6 shadow-2xs">
-          <p class="font-mono text-xs uppercase tracking-wider text-slate-700 font-bold mb-4">Recruiter Quick Facts</p>
-          <div class="space-y-3 font-mono text-xs">
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <span class="text-slate-600 uppercase text-[11px] block font-semibold">Degree</span>
-              <p class="mt-1 font-bold text-slate-950 font-sans text-sm">B.S. Industrial Design & Product Development Engineering</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">Grado en Ing. en Diseño Industrial y Desarrollo del Producto</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">Universidad de Cádiz (ESI) • Graduating July 2027</p>
-              <p class="text-blue-700 font-medium text-[11px] mt-0.5">Master's Prospective (2027/2028)</p>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <span class="text-slate-600 uppercase text-[11px] block font-semibold">Research & Lab Appointments</span>
-              <p class="mt-1 font-bold text-slate-950 font-sans text-sm">GOAL Lab (12 ECTS) &bull; SIC Lab (3 ECTS)</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">TIC-259: Automated CAD via KBE/MCP (Curricular Practices)</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">TIC-145: Docent Innovation in Programming (Student Collab)</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">Escuela Superior de Ingeniería (ESI), UCA</p>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <span class="text-slate-600 uppercase text-[11px] block font-semibold">Regulatory Background</span>
-              <p class="mt-1 font-bold text-slate-950 font-sans text-sm">CE Marking & European Directives Dossiers</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">Machinery 2006/42/EC, LVD 2014/35/EU & Risk Files</p>
-            </div>
-            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-              <span class="text-slate-600 uppercase text-[11px] block font-semibold">Target Roles &amp; Mobility</span>
-              <p class="mt-1 font-bold text-slate-950 font-sans text-sm">Hardware / Industrial Product Design &amp; CAD Automation / KBE</p>
-              <p class="text-slate-600 text-[11px] mt-0.5">Internships &amp; Junior Roles &bull; Spain / EU Remote &bull; Open to Relocation</p>
-            </div>
-          </div>
-        </aside>
+    <section id="contacto">
+      <div class="wrap">
+        <h2>Contacto</h2>
+        <ul class="contact">
+          <li><a href="mailto:pablodelatorrearagon@gmail.com">pablodelatorrearagon@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/pablodlta/" rel="noopener">linkedin.com/in/pablodlta ↗</a></li>
+          <li><a href="https://github.com/pablodlta" rel="noopener">github.com/pablodlta ↗</a></li>
+          <li>CV en PDF, en <a href="assets/Pablo_de_la_Torre_CV.pdf">español</a> y en <a href="assets/Pablo_de_la_Torre_CV_EN.pdf" hreflang="en">inglés</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <!-- Global Footer -->
-  <footer class="border-t border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-6 py-12 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-600 gap-4">
-      <div>
-        <p class="font-medium text-slate-800">&copy; 2026 Pablo de la Torre Aragón. All technical rights reserved.</p>
-        <p class="text-xs text-slate-600 mt-1">Engineered with semantic HTML5, AOT compiled CSS, and WCAG 2.1 AA compliance.</p>
-      </div>
-      <div class="flex gap-6 font-mono text-xs">
-        <a href="https://www.linkedin.com/in/pablodlta/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 font-semibold transition py-1">LinkedIn</a>
-        <a href="https://github.com/pablodlta" target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 font-semibold transition py-1">GitHub</a>
-        <a href="mailto:pablodelatorrearagon@gmail.com" class="hover:text-slate-950 font-semibold transition py-1">Email</a>
-      </div>
-    </div>
+  <footer>
+    <div class="wrap">Pablo de la Torre Aragón, Cádiz</div>
   </footer>
-
-  <!-- ========================================================================= -->
-  <!-- NATIVE HTML5 ACCESSIBLE DIALOG MODALS                                     -->
-  <!-- ========================================================================= -->
-
-  <!-- DIALOG 1: ParametriGraph (Dec 2026) -->
-  <dialog
-    id="kbe-dialog"
-    aria-labelledby="kbe-dialog-title"
-    class="backdrop:bg-slate-900/65 backdrop:backdrop-blur-sm rounded-2xl p-0 border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden m-auto">
-    <div class="flex flex-col h-full bg-white max-h-[92vh]">
-      <!-- Dialog Header -->
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-        <div>
-          <h2 id="kbe-dialog-title" class="text-xl font-bold text-slate-950">ParametriGraph: Formal CAD Compiler, IR &amp; Spatial Comparator</h2>
-          <p class="text-xs font-mono text-slate-600 mt-0.5">Bachelor's Thesis (TFG) &bull; Curricular Practices (12 ECTS) &bull; <a href="https://tic259.uca.es/" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline">GOAL Lab (TIC-259)</a> &bull; Escuela Superior de Ingeniería (ESI), UCA</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeHardwareDialog('kbe-dialog')"
-          aria-label="Close dialog"
-          class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors text-xl font-bold">
-          ✕
-        </button>
-      </div>
-
-      <!-- Scrollable Content Body -->
-      <div class="dialog-scroll p-6 overflow-y-auto space-y-7 text-sm text-slate-700">
-        <!-- Iterative Progression Ribbon -->
-        <div class="bg-slate-100/70 p-4 rounded-xl border border-slate-200">
-          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Research &amp; Engineering Evolution (4 Phases)</p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center">
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">1. GenAI Limits</span>
-              <span class="text-slate-600 text-[11px]">Mesh rejection &amp; COM context collapse</span>
-            </div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">2. Feature Graph IR</span>
-              <span class="text-slate-600 text-[11px]">0.7.2-draft (36 nodes) &amp; MCP adapter</span>
-            </div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">3. 87-Part Corpus</span>
-              <span class="text-slate-600 text-[11px]">Snapshot v3.0 &amp; CE-ESPACIAL-1 (&delta;=10&mu;m)</span>
-            </div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">4. Formal Grammar</span>
-              <span class="text-slate-600 text-[11px]">2-pass L-attributed &amp; Springer LNCS</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4-Layer Architecture Diagram SVG -->
-        <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-950 p-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800 text-xs font-mono text-slate-400">
-            <span>FIGURE 1.0: PARAMETRIGRAPH CORE + CORRECCIÓN DUAL ARCHITECTURE</span>
-            <span class="text-emerald-400">IR 0.7.2-DRAFT &bull; C# STA &bull; CE-ESPACIAL-1</span>
-          </div>
-          <svg class="w-full h-auto text-slate-200" viewBox="0 0 680 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M 0 45 L 680 45 M 0 90 L 680 90 M 0 135 L 680 135" stroke="#1e293b" stroke-width="1"/>
-            
-            <!-- Layer 1: IR + Grammar -->
-            <rect x="10" y="48" width="145" height="70" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <text x="82" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">1. FORMAL IR + MCP</text>
-            <text x="82" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">0.7.2-draft (SI m / rad)</text>
-            <text x="82" y="96" fill="#38bdf8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">ir_schema.validate</text>
-            <text x="82" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">2-Pass L-Attributed</text>
-
-            <line x1="155" y1="83" x2="178" y2="83" stroke="#38bdf8" stroke-width="2"/>
-            <polygon points="183,83 173,78 173,88" fill="#38bdf8"/>
-
-            <!-- Layer 2: Deterministic Compiler & Lifter -->
-            <rect x="183" y="48" width="150" height="70" rx="8" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
-            <text x="258" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">2. PYCOMPILER</text>
-            <text x="258" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">Pure Python (Zero AI)</text>
-            <text x="258" y="96" fill="#818cf8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">Compiler + Lifter v3.0</text>
-            <text x="258" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">0 COM Calls on Invalid IR</text>
-
-            <line x1="333" y1="83" x2="356" y2="83" stroke="#818cf8" stroke-width="2"/>
-            <polygon points="361,83 351,78 351,88" fill="#818cf8"/>
-
-            <!-- Layer 3: C# STA Host -->
-            <rect x="361" y="48" width="150" height="70" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
-            <text x="436" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">3. C# STA HOST</text>
-            <text x="436" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">.NET 4.8 / COM STA</text>
-            <text x="436" y="96" fill="#34d399" font-size="8" font-family="JetBrains Mono" text-anchor="middle">Quarantine Safety Guard</text>
-            <text x="436" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">404 STA Host Tests Pass</text>
-
-            <line x1="511" y1="83" x2="534" y2="83" stroke="#34d399" stroke-width="2"/>
-            <polygon points="539,83 529,78 529,88" fill="#34d399"/>
-
-            <!-- Layer 4: CAD Engine & Spatial Comparator -->
-            <rect x="539" y="48" width="131" height="70" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
-            <text x="604" y="68" fill="#f8fafc" font-size="10.5" font-family="JetBrains Mono" font-weight="bold" text-anchor="middle">4. B-REP &amp; EVAL</text>
-            <text x="604" y="83" fill="#94a3b8" font-size="8.2" font-family="JetBrains Mono" text-anchor="middle">SolidWorks Native CAD</text>
-            <text x="604" y="96" fill="#f59e0b" font-size="8" font-family="JetBrains Mono" text-anchor="middle">CE-ESPACIAL-1 (&delta;=10&mu;m)</text>
-            <text x="604" y="108" fill="#64748b" font-size="7.5" font-family="JetBrains Mono" text-anchor="middle">parametrigraph-correccion</text>
-
-            <rect x="15" y="132" width="650" height="22" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-            <text x="340" y="147" fill="#94a3b8" font-size="8" font-family="JetBrains Mono" text-anchor="middle">ROUND-TRIP PIPELINE: SLDPRT &rarr; SNAPSHOT v3.0 &rarr; LIFTER &rarr; IR 0.7.2-DRAFT &rarr; REBUILD &rarr; SPATIAL B-REP DIFF</text>
-          </svg>
-          <figcaption class="p-2.5 text-xs font-mono text-slate-300 bg-slate-900 border-t border-slate-800">
-            Strictly decoupled pipeline: invalid IR is rejected statically before touching SolidWorks COM, while reconstructed B-Rep solids are verified geometrically rather than by volume alone.
-          </figcaption>
-        </figure>
-
-        <!-- Section 1: Formal Feature Graph IR & Zero-Execution Guarantee -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">1. Formal Feature Graph IR &amp; Two-Pass L-Attributed Grammar</h3>
-          <p class="leading-relaxed mb-3">
-            ParametriGraph decouples design reasoning (client-agnostic MCP adapters) from SolidWorks execution through a declarative <strong>Feature Graph IR (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">0.7.2-draft</code>)</strong> standardized in SI meters and radians. The language spans <strong>36 compiler node types</strong> (29 in the lifter dialect) and is specified mathematically in three layers: local node schema, context-sensitive graph/body-lifecycle rules, and geometric kernel realizability.
-          </p>
-          <p class="leading-relaxed">
-            Because cross-node citations and solid-body lifecycles are context-sensitive (unexpressible in JSON Schema alone), we formalized the static validator (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">ir_schema.validate</code>) as a <strong>two-pass L-attributed grammar</strong> (first pass computes global multi-body mode; second pass enforces topological ordering and body state). This guarantees <strong>zero SolidWorks COM execution calls on invalid IR</strong> and is documented in a formal IR specification alongside a <strong>Springer LNCS manuscript in preparation</strong> (<code class="px-1 py-0.5 rounded bg-slate-100 font-mono text-xs">gramatica-ir.tex</code>).
-          </p>
-        </section>
-
-        <!-- Section 2: Dual Repository Ecosystem -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">2. Dual-Repository Ecosystem &amp; Provenance</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-xs">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="text-blue-700 hover:underline font-bold block mb-1.5">parametrigraph-core &rarr;</a>
-              <ul class="space-y-1 text-slate-700 text-[11px]">
-                <li>&bull; <strong>Compiler &amp; Extractor:</strong> <code class="bg-slate-200 px-1 rounded">compiler/solidworks/pycompiler/</code></li>
-                <li>&bull; <strong>Execution Host:</strong> C# .NET 4.8 STA COM service (<code class="bg-slate-200 px-1 rounded">execution/solidworks/</code>)</li>
-                <li>&bull; <strong>Contracts &amp; MCP:</strong> <code class="bg-slate-200 px-1 rounded">cad-planner/</code> &amp; <code class="bg-slate-200 px-1 rounded">adapters/claude/</code></li>
-                <li>&bull; <strong>Safety:</strong> Document-quarantine guardrails preventing source file mutation</li>
-              </ul>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-              <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline font-bold block mb-1.5">parametrigraph-correccion &rarr;</a>
-              <ul class="space-y-1 text-slate-700 text-[11px]">
-                <li>&bull; <strong>Spatial Criterion:</strong> <code class="bg-slate-200 px-1 rounded">CE-ESPACIAL-1</code> (&delta; = 10 &mu;m)</li>
-                <li>&bull; <strong>5 Verdicts:</strong> IDENTICA, EQUIVALENTE, DIFERENTE, INDETERMINADA_POR_TOLERANCIA, INDETERMINADA_SIN_COTA</li>
-                <li>&bull; <strong>Anti-Cheat Design:</strong> Never decides equivalence on volume alone</li>
-                <li>&bull; <strong>Provenance:</strong> GNU AGPLv3 derived from <code class="bg-slate-200 px-1 rounded">eyfel/mcp-server-solidworks</code> (SolidPilot)</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 3: Verified Empirical Benchmarks (December 2026) -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">3. Verified Empirical Milestones (December 2026 Audit)</h3>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono mb-4">
-            <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Total Automated Tests</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">4,400+ Passed</dd>
-            </div>
-            <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">87-Part Extraction</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">87/87 Snapshot v3.0</dd>
-            </div>
-            <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">End-to-End Rebuilds</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">54/68 (Geo Mode)</dd>
-            </div>
-            <div>
-              <dt class="text-slate-600 uppercase text-[10px] tracking-wider font-semibold">Mutation Oracles</dt>
-              <dd class="text-slate-900 font-bold text-sm mt-0.5">0/192,810 Missed</dd>
-            </div>
-          </div>
-
-          <ul class="space-y-2 text-slate-700 text-xs font-mono">
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>4,400+ Automated Tests Across Both Repos:</strong> 2,589 Core pytest + 404 C# STA host tests + 1,408 Corrección pytest running deterministically in CI.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>87-Part SolidWorks Corpus Round-Trip:</strong> 87/87 models extracted to snapshot v3.0 with intact source files; 68 complete IR graphs lifted; 54/68 rebuilt end-to-end in SolidWorks (geometry mode), with 39/53 read-back models matching B-Rep topology &amp; centroid within &delta; = 10 &mu;m.</span>
-            </li>
-            <li class="flex items-start gap-2">
-              <span class="text-emerald-600 font-bold">✓</span>
-              <span><strong>Formal Grammar &amp; Mutation Rigor:</strong> 1,506/1,506 IR citation mutations rejected across 67 complete graphs, plus 0/192,810 undetected citation mutations under an independent Mutation-Per-Citation (MPC) oracle.</span>
-            </li>
-          </ul>
-        </section>
-
-        <!-- Section 4: Engineering Bottlenecks & Quarantine Guardrails -->
-        <section class="p-4 bg-amber-50/70 border border-amber-200 rounded-xl">
-          <div class="flex items-center gap-2 mb-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-600"></span>
-            <h3 class="text-sm font-bold text-amber-950 uppercase tracking-wider font-mono">4. Production Engineering Bottlenecks Solved</h3>
-          </div>
-
-          <div class="space-y-3 text-xs text-slate-800">
-            <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">A. Two-Mode Sketch Compilation (Geometry vs. Full Constraint Mode)</strong>
-              <p class="leading-relaxed text-slate-700">
-                Empirical runs on the 87-part corpus revealed that injecting SolidWorks sketch relations via COM could trigger <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">RPC_E_SERVERFAULT</code> or frame rotation regressions. Isolating a clean <em>geometry-first</em> compilation mode while preserving constraints/dimensions in the IR recovered 11 additional parts (43 &rarr; 54 of 68 rebuilt end-to-end).
-              </p>
-            </div>
-
-            <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">B. COM Document-Quarantine &amp; Silent-Mutation Prevention</strong>
-              <p class="leading-relaxed text-slate-700">
-                SolidWorks COM API calls such as <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">GetDefinition</code> on sculpt intersections or <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">ReleaseSelectionAccess</code> can silently flip <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">GetSaveFlag</code> or roll back feature trees. Implemented per-step dirty-flag tracking, read-only extraction guards, and automatic host quarantine halting before any master CAD file can be altered.
-              </p>
-            </div>
-
-            <div class="bg-white p-3 rounded-lg border border-amber-200/80">
-              <strong class="text-slate-900 font-mono block mb-1">C. Descriptive Spatial Comparison vs. Volume-Only Checks</strong>
-              <p class="leading-relaxed text-slate-700">
-                Volume matching misses hollowed vs. solid shells (N11) or separate vs. merged bosses (N9). <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">parametrigraph-correccion</code> enforces <code class="font-mono text-[11px] bg-slate-100 px-1 py-0.5 rounded">CE-ESPACIAL-1</code>: spatial equivalence requires explicit coordinate/datum verification within &delta; = 10 &mu;m, rejecting false positives across 1,408 tests.
-              </p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- Dialog Footer -->
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex flex-wrap gap-3 justify-between items-center">
-        <div class="flex gap-2">
-          <a href="https://github.com/pablodlta/parametrigraph-core" target="_blank" rel="noopener noreferrer" class="repo-pill">parametrigraph-core</a>
-          <a href="https://github.com/pablodlta/parametrigraph-correccion" target="_blank" rel="noopener noreferrer" class="repo-pill">parametrigraph-correccion</a>
-        </div>
-        <button
-          type="button"
-          onclick="closeHardwareDialog('kbe-dialog')"
-          class="min-h-[44px] px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
-          Close Window
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- DIALOG 2: Koky Cosmetic Dispenser -->
-  <dialog
-    id="koky-dialog"
-    aria-labelledby="koky-dialog-title"
-    class="backdrop:bg-slate-900/65 backdrop:backdrop-blur-sm rounded-2xl p-0 border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden m-auto">
-    <div class="flex flex-col h-full bg-white max-h-[92vh]">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-        <div>
-          <h2 id="koky-dialog-title" class="text-xl font-bold text-slate-950">Koky: Luxury Pet Care Dispenser</h2>
-          <p class="text-xs font-mono text-slate-600 mt-0.5">Packaging, Surface Modeling & Physical Validation</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeHardwareDialog('koky-dialog')"
-          aria-label="Close dialog"
-          class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors text-xl font-bold">
-          ✕
-        </button>
-      </div>
-
-      <div class="dialog-scroll p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
-        <!-- Visual Iteration Ribbon -->
-        <div class="bg-slate-100/70 p-4 rounded-xl border border-slate-200">
-          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Iterative Progression Ribbon</p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center">
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">1. Form Ideation</span>
-              <span class="text-slate-600 text-[11px]">Hexagonal facets & grip</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">2. Surface CAD</span>
-              <span class="text-slate-600 text-[11px]">Helical sweep arrays</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">3. 2D Tooling Drawings</span>
-              <span class="text-slate-600 text-[11px]">0.8mm wall deep-drawing</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">4. FDM Functional Prints</span>
-              <span class="text-slate-600 text-[11px]">Friction retention validated</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- High-Resolution Physical Deliverable Visualization -->
-        <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-          <picture>
-            <source srcset="assets/img/koky-lineup-render.png" type="image/png">
-            <img src="assets/img/koky-lineup-render.png" alt="Koky luxury aluminum cosmetic dispenser family lineup CAD render" class="w-full h-auto object-cover" loading="lazy">
-          </picture>
-          <figcaption class="p-2.5 text-xs font-mono text-slate-700 bg-slate-50 border-t border-slate-200">
-            Fig 1.0: Final CAD lineup render showcasing the design family from round base to hexagonal faceted body with dual helical tactile grooves.
-          </figcaption>
-        </figure>
-
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Physical Prototyping &amp; Form Validation</h3>
-          <p class="leading-relaxed mb-4">
-            To validate ergonomic grip retention and cap friction in real-world scenarios, full-scale 1:1 functional prototypes were manufactured via FDM 3D printing in PLA. Parts were sanded, treated with high-build automotive primers, and hand-finished with metallic enamel to test surface reflectance and tactile grip feel under oily/wet grooming conditions.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/koky-proto-lineup.jpg" type="image/jpeg">
-                <img src="assets/img/koky-proto-lineup.jpg" alt="Functional FDM prototype assembly of Koky family lineup" class="w-full h-48 object-cover" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                Physical FDM prototype lineup: testing friction-fit cap retention and finished metallic enamel coatings.
-              </figcaption>
-            </figure>
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/koky-dimension-cad.webp" type="image/webp">
-                <img src="assets/img/koky-packaging-cad.png" alt="Koky 2D packaging orthographic drawing and box assembly" class="w-full h-48 object-contain bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                2D Packaging drawing: Box assembly and dimensions.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- Dedicated CMF Matrix -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Dedicated CMF & Tooling Matrix</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono border border-slate-200 rounded-xl overflow-hidden">
-              <thead class="bg-slate-100 text-slate-800">
-                <tr>
-                  <th class="p-3 border-b border-slate-200">Part Subsystem</th>
-                  <th class="p-3 border-b border-slate-200">Base Substrate</th>
-                  <th class="p-3 border-b border-slate-200">Surface Coating / Treatment</th>
-                  <th class="p-3 border-b border-slate-200">Texture / Roughness</th>
-                  <th class="p-3 border-b border-slate-200">Hardness / Fit</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Primary Bottle</td>
-                  <td class="p-3">Al 6061-T6 (Impact Extruded)</td>
-                  <td class="p-3">Sulfuric Acid Anodized (15 μm)</td>
-                  <td class="p-3">Bead-Blasted (Ra 1.6 μm)</td>
-                  <td class="p-3">95 HB (Brinell)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Friction Cap</td>
-                  <td class="p-3">Al 6061-T6 (Deep Drawn)</td>
-                  <td class="p-3">Anodized Satin Finish</td>
-                  <td class="p-3">Fine Micro-Blast (Ra 1.2 μm)</td>
-                  <td class="p-3">Interference Friction Ring</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Dispenser Core</td>
-                  <td class="p-3">Polypropylene (Injection)</td>
-                  <td class="p-3">Natural Uncoated (Food Contact)</td>
-                  <td class="p-3">SPI A-2 High Polish</td>
-                  <td class="p-3">Shore D70 (Recyclable)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Secondary Packaging</td>
-                  <td class="p-3">100% Recycled Kraft Pulp</td>
-                  <td class="p-3">Molded Cellulose Cushion</td>
-                  <td class="p-3">Organic Fiber Texture</td>
-                  <td class="p-3">ISO 3394 Compliant</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Logistics & Secondary Packaging -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Secondary Packaging Logistics (ISO 3394)</h3>
-          <p class="leading-relaxed">
-            The secondary rigid hexagonal box utilizes molded pulp inserts that lock the aluminum canister securely during transit. Sized to match European standard EPAL pallets (1200 x 800 mm), yielding 84 units per layer with 0% volumetric overhang, reducing shipping footprint by 18% over conventional cylindrical packaging.
-          </p>
-        </section>
-
-        <!-- Interactive 3D WebGL Inspection -->
-        <section class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-          <div class="flex items-center justify-between mb-2">
-            <h3 class="text-xs font-bold text-slate-900 font-mono uppercase tracking-wider">Interactive 3D CAD Inspection</h3>
-            <span class="text-[11px] font-mono text-slate-500">Drag to rotate • Pinch / Scroll to zoom</span>
-          </div>
-          <div class="w-full h-72 bg-white rounded-lg overflow-hidden border border-slate-200">
-            <model-viewer
-              src="assets/models/koky-bottle.glb"
-              poster="assets/img/koky-render-main.webp"
-              alt="Interactive 3D CAD model of Koky aluminum cosmetic dispenser"
-              auto-rotate
-              camera-controls
-              touch-action="pan-y"
-              shadow-intensity="1"
-              interaction-prompt="none"
-              class="w-full h-full">
-            </model-viewer>
-          </div>
-        </section>
-      </div>
-
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button
-          type="button"
-          onclick="closeHardwareDialog('koky-dialog')"
-          class="min-h-[44px] px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
-          Close Window
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- DIALOG 3: AeroStream Modular Eco-Blender -->
-  <dialog
-    id="aerostream-dialog"
-    aria-labelledby="aerostream-dialog-title"
-    class="backdrop:bg-slate-900/65 backdrop:backdrop-blur-sm rounded-2xl p-0 border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden m-auto">
-    <div class="flex flex-col h-full bg-white max-h-[92vh]">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-        <div>
-          <h2 id="aerostream-dialog-title" class="text-xl font-bold text-slate-950">AeroStream: Modular Eco-Blender System</h2>
-          <p class="text-xs font-mono text-slate-600 mt-0.5">DFM, Injection Tooling, 2D Orthographics & Lifecycle Assessment</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeHardwareDialog('aerostream-dialog')"
-          aria-label="Close dialog"
-          class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors text-xl font-bold">
-          ✕
-        </button>
-      </div>
-
-      <div class="dialog-scroll p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
-        <!-- Visual Iteration Ribbon -->
-        <div class="bg-slate-100/70 p-4 rounded-xl border border-slate-200">
-          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Iterative Progression Ribbon</p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center">
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">1. Ergonomic Ideation</span>
-              <span class="text-slate-600 text-[11px]">Hand clearance (110 mm)</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">2. CAD Assembly</span>
-              <span class="text-slate-600 text-[11px]">PEEK transmission & interlock</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">3. 13x ISO Drawings</span>
-              <span class="text-slate-600 text-[11px]">Full DIN sections & details</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">4. SolidWorks LCA</span>
-              <span class="text-slate-600 text-[11px]">-42% Carbon validation</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- High-Resolution Physical Deliverable Visualization -->
-        <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-          <picture>
-            <source srcset="assets/img/aerostream-concept-hero.jpg" type="image/jpeg">
-            <img src="assets/img/aerostream-concept-hero.jpg" alt="AeroStream modular blender system technical concept and exploded assembly" class="w-full h-auto object-cover" loading="lazy">
-          </picture>
-          <figcaption class="p-2.5 text-xs font-mono text-slate-700 bg-slate-50 border-t border-slate-200">
-            Fig 1.0: Technical concept layout highlighting anthropometric handle geometry, snap-fits, PEEK drive coupling, and modular exploded assembly.
-          </figcaption>
-        </figure>
-
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Anthropometric Validation & Docking Kinematics</h3>
-          <p class="leading-relaxed mb-3">
-            European anthropometric hand percentiles dictated the geometric envelope: a <strong>110 mm vertical clearance</strong> accommodates P95 male metacarpal width (~95 mm) with winter gloves or wet hands, mated with an oval 32 mm profile to deliver ergonomic leverage during high-viscosity torque scenarios. The twist-and-lock docking zone restricts user engagement to exactly 1.5 rotations, activating an internal mechanical safety interlock micro-switch.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/aerostream-drawing-sheet1.webp" type="image/webp">
-                <img src="assets/img/aerostream-drawing-sheet1.webp" alt="ISO/DIN 2D technical orthographic drawing Sheet 1" class="w-full h-48 object-contain bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                Sheet 1.0: General orthographic projection and main assembly dimensions.
-              </figcaption>
-            </figure>
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/aerostream-lca-graphic.webp" type="image/webp">
-                <img src="assets/img/aerostream-lca-graphic.webp" alt="SolidWorks Sustainability comparative LCA chart" class="w-full h-48 object-contain bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                SolidWorks Sustainability: -42% Carbon & -65% Eutrophication impact.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- Dedicated CMF Matrix -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Dedicated CMF & Tooling Specification</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono border border-slate-200 rounded-xl overflow-hidden">
-              <thead class="bg-slate-100 text-slate-800">
-                <tr>
-                  <th class="p-3 border-b border-slate-200">Subsystem</th>
-                  <th class="p-3 border-b border-slate-200">Base Substrate</th>
-                  <th class="p-3 border-b border-slate-200">Surface Coating / Treatment</th>
-                  <th class="p-3 border-b border-slate-200">Texture / Roughness</th>
-                  <th class="p-3 border-b border-slate-200">Hardness / Thermal</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Main Chassis</td>
-                  <td class="p-3">Al 6061-T6 Die-Cast</td>
-                  <td class="p-3">Clear Electrochemical Anodized</td>
-                  <td class="p-3">Bead-Blasted (Ra 2.4 μm)</td>
-                  <td class="p-3">Structural Rigidity</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Drive Transmission</td>
-                  <td class="p-3">PEEK Injection Molded</td>
-                  <td class="p-3">Uncoated Engineering Polymer</td>
-                  <td class="p-3">VDI 3400 Ref 18</td>
-                  <td class="p-3">250 °C Continuous Temp</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Blades Subsystem</td>
-                  <td class="p-3">AISI 316 Stainless Steel</td>
-                  <td class="p-3">High-Vacuum PVD (DLC)</td>
-                  <td class="p-3">Diamond Mirror Polish</td>
-                  <td class="p-3">&gt;2500 HV Microhardness</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Vessel Jar</td>
-                  <td class="p-3">Tritan™ Renew (ISBM)</td>
-                  <td class="p-3">Optical Grade (BPA-Free)</td>
-                  <td class="p-3">SPI A-1 Diamond Finish</td>
-                  <td class="p-3">50% Certified Recycled</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Sealing Gaskets</td>
-                  <td class="p-3">Agglomerated Natural Cork</td>
-                  <td class="p-3">Food-Grade Thermal Pressed</td>
-                  <td class="p-3">Organic Natural Matrix</td>
-                  <td class="p-3">Plastic-Free Circular Seal</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <!-- Lifecycle Assessment Details -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">LCA & Design for Disassembly (DFD)</h3>
-          <p class="leading-relaxed">
-            By implementing toolless snap-locks and uniform M4 reversible screws, the product can be disassembled into 100% single-stream recyclable materials in under 4 minutes. Secondary packaging completely eliminates expanded polystyrene (EPS) and single-use polyethylene bags, adopting an all-cellulose folding carton cushioned by molded sugarcane bagasse.
-          </p>
-        </section>
-      </div>
-
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button
-          type="button"
-          onclick="closeHardwareDialog('aerostream-dialog')"
-          class="min-h-[44px] px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
-          Close Window
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- DIALOG 4: UCAchew Ethological Canine Toy -->
-  <dialog
-    id="ucachew-dialog"
-    aria-labelledby="ucachew-dialog-title"
-    class="backdrop:bg-slate-900/65 backdrop:backdrop-blur-sm rounded-2xl p-0 border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden m-auto">
-    <div class="flex flex-col h-full bg-white max-h-[92vh]">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-        <div>
-          <h2 id="ucachew-dialog-title" class="text-xl font-bold text-slate-950">UCAchew: Biomechanical Canine Toy & Ashby Selection</h2>
-          <p class="text-xs font-mono text-slate-600 mt-0.5">Ashby Screening, Extrusion Blow Molding & Food Contact Safety</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeHardwareDialog('ucachew-dialog')"
-          aria-label="Close dialog"
-          class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors text-xl font-bold">
-          ✕
-        </button>
-      </div>
-
-      <div class="dialog-scroll p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
-        <!-- Visual Iteration Ribbon -->
-        <div class="bg-slate-100/70 p-4 rounded-xl border border-slate-200">
-          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Iterative Progression Ribbon</p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center">
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">1. Biomechanical Bite</span>
-              <span class="text-slate-600 text-[11px]">235–328 PSI jaw forces</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">2. Ashby Screening</span>
-              <span class="text-slate-600 text-[11px]">Tear vs Shore A filtering</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">3. Split Die Tooling</span>
-              <span class="text-slate-600 text-[11px]">5.0 mm uniform pinch-off</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">4. Compliance Check</span>
-              <span class="text-slate-600 text-[11px]">EN 71-3 & FDA 21 CFR</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- High-Resolution Physical Deliverable Visualization -->
-        <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-          <picture>
-            <source srcset="assets/img/ucachew-technical-orthographic.webp" type="image/webp">
-            <img src="assets/img/ucachew-drawing.jpg" alt="Technical drawing orthographic of UCAchew canine toy" class="w-full h-auto object-cover" loading="lazy">
-          </picture>
-          <figcaption class="p-2.5 text-xs font-mono text-slate-700 bg-slate-50 border-t border-slate-200">
-            Fig 1.0: Full 2D ISO engineering orthographic showing hollow interior treat reservoir, parting line, and 5.0 mm wall thickness section cut.
-          </figcaption>
-        </figure>
-
-        <!-- Ashby Selection Methodology -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Ashby Multi-Objective Material Screening</h3>
-          <p class="leading-relaxed mb-3">
-            Using CES EduPack / Ashby charts, candidate elastomers were systematically evaluated across tensile strength, elongation at break, tear propagation resistance, and toxicity:
-          </p>
-          <ul class="list-disc list-inside space-y-1.5 text-slate-700 font-mono text-xs mb-4">
-            <li><strong>Natural Rubber:</strong> Eliminated due to rapid ozone/UV degradation and allergenic latex proteins.</li>
-            <li><strong>Polyamide (Nylon 6/6):</strong> Eliminated because high flexural modulus (>2.5 GPa) causes tooth fractures and sharp ingestion shards.</li>
-            <li><strong>Silicones & Soft TPEs:</strong> Eliminated due to low tear strength (&lt;25 kN/m) leading to rapid bite punctures.</li>
-            <li><strong>Selected Material:</strong> Aliphatic Ether-based TPU (Shore A80), providing 45 MPa tensile strength, &gt;550% elongation, and 100% regrind circularity.</li>
-          </ul>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/ucachew-ashby-shore.webp" type="image/webp">
-                <img src="assets/img/ucachew-ashby-shore.webp" alt="Ashby chart: Shore A hardness vs Tear Strength" class="w-full h-48 object-contain bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                Ashby Chart: Shore A hardness vs Tear Propagation Resistance.
-              </figcaption>
-            </figure>
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/ucachew-blow-molding-mold.webp" type="image/webp">
-                <img src="assets/img/ucachew-blow-molding-mold.webp" alt="Blow molding split die tooling diagram" class="w-full h-48 object-contain bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                Tooling: Split-die extrusion blow mold with cooling circuits.
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- Dedicated CMF Matrix -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Dedicated CMF & Tooling Specification</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono border border-slate-200 rounded-xl overflow-hidden">
-              <thead class="bg-slate-100 text-slate-800">
-                <tr>
-                  <th class="p-3 border-b border-slate-200">Subsystem</th>
-                  <th class="p-3 border-b border-slate-200">Base Substrate</th>
-                  <th class="p-3 border-b border-slate-200">Processing Method</th>
-                  <th class="p-3 border-b border-slate-200">Texture / Finish</th>
-                  <th class="p-3 border-b border-slate-200">Hardness / Standards</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Main Toy Body</td>
-                  <td class="p-3">Aliphatic Ether TPU</td>
-                  <td class="p-3">Extrusion Blow Molding (190–210 °C)</td>
-                  <td class="p-3">VDI 3400 Ref 27 (Matte Grip)</td>
-                  <td class="p-3">Shore A80 (Elastic)</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Hollow Cavity</td>
-                  <td class="p-3">Internal Air Core</td>
-                  <td class="p-3">Pneumatic Blow Pin Calibration</td>
-                  <td class="p-3">Smooth Mold Surface (Ra 0.8 μm)</td>
-                  <td class="p-3">5.0 mm Uniform Wall</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Safety Compliance</td>
-                  <td class="p-3">Heavy-Metal Free</td>
-                  <td class="p-3">EN 71-3 Migration Certified</td>
-                  <td class="p-3">FDA 21 CFR §177.2600</td>
-                  <td class="p-3">Phthalate / BPA / Latex Free</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button
-          type="button"
-          onclick="closeHardwareDialog('ucachew-dialog')"
-          class="min-h-[44px] px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
-          Close Window
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- DIALOG 5: Modular Flat-Pack Divider -->
-  <dialog
-    id="flatpack-dialog"
-    aria-labelledby="flatpack-dialog-title"
-    class="backdrop:bg-slate-900/65 backdrop:backdrop-blur-sm rounded-2xl p-0 border border-slate-200 shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden m-auto">
-    <div class="flex flex-col h-full bg-white max-h-[92vh]">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
-        <div>
-          <h2 id="flatpack-dialog-title" class="text-xl font-bold text-slate-950">Modular Flat-Pack Divider & Telework System</h2>
-          <p class="text-xs font-mono text-slate-600 mt-0.5">Kinematic Hinge Architecture, CNC Interfaces & EPAL Logistics</p>
-        </div>
-        <button
-          type="button"
-          onclick="closeHardwareDialog('flatpack-dialog')"
-          aria-label="Close dialog"
-          class="p-2 min-h-[44px] min-w-[44px] inline-flex items-center justify-center text-slate-500 hover:text-slate-950 hover:bg-slate-100 rounded-lg transition-colors text-xl font-bold">
-          ✕
-        </button>
-      </div>
-
-      <div class="dialog-scroll p-6 overflow-y-auto space-y-6 text-sm text-slate-700">
-        <!-- Visual Iteration Ribbon -->
-        <div class="bg-slate-100/70 p-4 rounded-xl border border-slate-200">
-          <p class="text-xs font-mono font-bold text-slate-700 uppercase tracking-wider mb-2">Iterative Progression Ribbon</p>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono text-center">
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">1. Problem Framing</span>
-              <span class="text-slate-600 text-[11px]">Remote work & childcare</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">2. Extrusion CAD</span>
-              <span class="text-slate-600 text-[11px]">360° hinge rail profile</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">3. CNC Keyhole Interface</span>
-              <span class="text-slate-600 text-[11px]">Cantilever desk (63° brace)</span>
-            </div>
-            <div class="bg-white p-2 rounded-lg border border-slate-200">
-              <span class="text-blue-700 font-bold block">4. Focus Group Testing</span>
-              <span class="text-slate-600 text-[11px]">EPAL 5-layer flat pack</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- High-Resolution Physical Deliverable Visualization -->
-        <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-          <picture>
-            <source srcset="assets/img/flatpack-poster-master.webp" type="image/webp">
-            <img src="assets/img/flatpack-technical-drawing.webp" alt="Modular flat-pack partition system poster showing domestic deployment and hinge details" class="w-full h-auto object-cover" loading="lazy">
-          </picture>
-          <figcaption class="p-2.5 text-xs font-mono text-slate-700 bg-slate-50 border-t border-slate-200">
-            Fig 1.0: Master technical poster detailing modular spatial configurations, 360° aluminum hinge extrusion, and flat-pack kit arrangement.
-          </figcaption>
-        </figure>
-
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Kinematic Hinge Architecture & Modular Fastening</h3>
-          <p class="leading-relaxed mb-3">
-            The core breakthrough is an integrated dual-function extruded profile in <strong>6063-T6 Aluminum</strong>: it simultaneously caps and protects the birch plywood edge while housing a precision barrel hinge. Continuous ground AISI 304 stainless steel rods link the panels, enabling full 360° bi-directional accordion folding without requiring disassembly.
-          </p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/flatpack-deployed-system.jpg" type="image/jpeg">
-                <img src="assets/img/flatpack-deployed-system.jpg" alt="Modular flat-pack divider fully deployed with workstation accessories" class="w-full h-48 object-cover bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                Kinematics &amp; Ergonomics: Deployed acoustic divider with 360° folding articulation and integrated telework shelf.
-              </figcaption>
-            </figure>
-            <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
-              <picture>
-                <source srcset="assets/img/flatpack-box-packed.jpg" type="image/jpeg">
-                <img src="assets/img/flatpack-box-packed.jpg" alt="Flat-pack corrugated box kit packaging layout" class="w-full h-48 object-cover bg-white" loading="lazy">
-              </picture>
-              <figcaption class="p-2 text-[11px] font-mono text-slate-600 bg-slate-50 border-t border-slate-200">
-                Logistics: Modular 5-layer flat-pack kit nested in corrugated shipping box (zero-slack EPAL pallet standard).
-              </figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- Dedicated CMF Matrix -->
-        <section>
-          <h3 class="text-base font-bold text-slate-950 mb-2">Dedicated CMF & Tooling Specification</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-xs font-mono border border-slate-200 rounded-xl overflow-hidden">
-              <thead class="bg-slate-100 text-slate-800">
-                <tr>
-                  <th class="p-3 border-b border-slate-200">Subsystem</th>
-                  <th class="p-3 border-b border-slate-200">Base Substrate</th>
-                  <th class="p-3 border-b border-slate-200">Processing Method</th>
-                  <th class="p-3 border-b border-slate-200">Surface Coating / Texture</th>
-                  <th class="p-3 border-b border-slate-200">Tolerances</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 text-slate-700 bg-white">
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Main Panels</td>
-                  <td class="p-3">FSC Birch Plywood (15 mm)</td>
-                  <td class="p-3">5-Axis CNC Router Milled</td>
-                  <td class="p-3">Clear Matte Waterborne Lacquer</td>
-                  <td class="p-3">±0.2 mm Keyhole Fit</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Hinge Guides</td>
-                  <td class="p-3">Al 6063-T6 Extrusion</td>
-                  <td class="p-3">Direct Hot Extrusion</td>
-                  <td class="p-3">Satin Black Anodized (15 μm)</td>
-                  <td class="p-3">Ra 1.2 μm / EN 755-9</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Hinge Pivot Shafts</td>
-                  <td class="p-3">AISI 304 Stainless Steel</td>
-                  <td class="p-3">Centerless Ground Rods</td>
-                  <td class="p-3">Polished Cylindrical Finish</td>
-                  <td class="p-3">h7 Precision Slip Fit</td>
-                </tr>
-                <tr>
-                  <td class="p-3 font-semibold text-slate-900">Support Bases</td>
-                  <td class="p-3">Solid Beech + Silicone Pads</td>
-                  <td class="p-3">CNC Lathe Turning</td>
-                  <td class="p-3">Natural Wax Oil Finish</td>
-                  <td class="p-3">Shore A60 Non-Marring</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-      </div>
-
-      <div class="px-6 py-3 border-t border-slate-100 bg-slate-50 flex justify-end">
-        <button
-          type="button"
-          onclick="closeHardwareDialog('flatpack-dialog')"
-          class="min-h-[44px] px-5 py-2.5 bg-slate-900 text-white rounded-xl text-xs font-semibold hover:bg-slate-800 transition-colors">
-          Close Window
-        </button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- ========================================================================= -->
-  <!-- ACCESSIBLE DIALOG JAVASCRIPT (WCAG 2.1 AA COMPLIANT)                      -->
-  <!-- ========================================================================= -->
   <script>
-    let lastFocusedElement = null;
-
-    /**
-     * Opens a native modal dialog with full accessibility trapping and focus preservation.
-     * @param {string} dialogId
-     * @param {HTMLElement} triggerEl
-     */
-    function openHardwareDialog(dialogId, triggerEl) {
-      const dialog = document.getElementById(dialogId);
-      if (!dialog) return;
-      lastFocusedElement = triggerEl || document.activeElement;
-      dialog.showModal();
-
-      // Ensure scroll container starts at top
-      const scrollable = dialog.querySelector('.dialog-scroll');
-      if (scrollable) scrollable.scrollTop = 0;
-    }
-
-    /**
-     * Closes a native modal dialog and restores keyboard focus to the triggering element.
-     * @param {string} dialogId
-     */
-    function closeHardwareDialog(dialogId) {
-      const dialog = document.getElementById(dialogId);
-      if (!dialog) return;
-      dialog.close();
-      if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-        lastFocusedElement.focus();
-      }
-    }
-
-    // Light dismiss: closes native dialog when clicking the backdrop overlay
-    document.querySelectorAll('dialog').forEach(dialog => {
-      dialog.addEventListener('click', (event) => {
-        const rect = dialog.getBoundingClientRect();
-        const isInDialog = (
-          rect.top <= event.clientY &&
-          event.clientY <= rect.top + rect.height &&
-          rect.left <= event.clientX &&
-          event.clientX <= rect.left + rect.width
-        );
-        if (!isInDialog) {
-          dialog.close();
-          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-            lastFocusedElement.focus();
-          }
-        }
-      });
-
-      // Standard Escape key restoration
-      dialog.addEventListener('cancel', () => {
-        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
-          setTimeout(() => lastFocusedElement.focus(), 15);
-        }
-      });
+    document.querySelectorAll('.nav-menu a').forEach(function (a) {
+      a.addEventListener('click', function () { a.closest('details').open = false; });
     });
-
-    // Accessible mobile navigation drawer toggle
-    const mobileToggleBtn = document.getElementById('mobile-menu-toggle');
-    const mobileDrawer = document.getElementById('mobile-nav-drawer');
-    if (mobileToggleBtn && mobileDrawer) {
-      const setDrawerOpen = (open) => {
-        mobileDrawer.hidden = !open;
-        mobileToggleBtn.setAttribute('aria-expanded', String(open));
-      };
-      mobileToggleBtn.addEventListener('click', () => {
-        setDrawerOpen(mobileDrawer.hidden);
-      });
-      mobileDrawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => setDrawerOpen(false));
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !mobileDrawer.hidden) {
-          setDrawerOpen(false);
-          mobileToggleBtn.focus();
-        }
-      });
-    }
-
-    // URL hash deep-linking for direct case-study dialog opening
-    const hashDialogMap = {
-      '#parametrigraph': 'kbe-dialog',
-      '#kbe': 'kbe-dialog',
-      '#koky': 'koky-dialog',
-      '#aerostream': 'aerostream-dialog',
-      '#ucachew': 'ucachew-dialog',
-      '#flatpack': 'flatpack-dialog'
-    };
-    function openDialogFromHash() {
-      const targetId = hashDialogMap[window.location.hash.toLowerCase()];
-      if (targetId) {
-        const dlg = document.getElementById(targetId);
-        if (dlg && !dlg.open) {
-          openHardwareDialog(targetId, document.activeElement);
-        }
-      }
-    }
-    window.addEventListener('DOMContentLoaded', openDialogFromHash);
-    window.addEventListener('hashchange', openDialogFromHash);
   </script>
 </body>
 </html>

@@ -1,171 +1,109 @@
 \documentclass[a4paper,10pt]{article}
-\usepackage{textcomp}
-\usepackage{lmodern}
-%---------- TYPOGRAPHY + LAYOUT ----------
+
+%---------- TIPOGRAFÍA Y PÁGINA ----------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
-\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot]{babel}
+\usepackage[default]{sourcesanspro}
 \usepackage{microtype}
-
-\usepackage[left=0.50in,right=0.50in,top=0.35in,bottom=0.35in]{geometry}
+\usepackage[left=0.6in,right=0.6in,top=0.4in,bottom=0.4in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{tabularx}
 \usepackage{xcolor}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 
-%---------- COLOR + LINKS ----------
 \definecolor{accent}{HTML}{1F4E79}
-\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent, citecolor=accent}
 \urlstyle{same}
-
-%---------- PAGE STYLE ----------
 \pagestyle{empty}
-\raggedbottom
 \raggedright
-\setlength{\tabcolsep}{0in}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
 
-%---------- LIST TUNING ----------
-\setlist[itemize]{topsep=1pt, partopsep=0pt, parsep=0pt, itemsep=0pt}
+%---------- SECCIONES ----------
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0em}{}[\vspace{-4pt}\color{accent!60}\rule{\textwidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
 
-%---------- SECTION STYLE ----------
-\titleformat{\section}{\bfseries\scshape\raggedright\large\color{accent}}{}{0em}{}[\color{accent}\titlerule]
-\titlespacing*{\section}{0pt}{3.5pt}{1.5pt}
+\setlist[itemize]{leftmargin=0.16in, label=\textbullet, topsep=1pt, itemsep=1pt, parsep=0pt}
 
-% Comandos personalizados para estructuracion limpia
-\newcommand{\resumeItem}[1]{
-  \item\small{#1\vspace{-1.5pt}}
+% \entrada{Puesto o título}{Lugar}{Organización}{Fechas}
+\newcommand{\entrada}[4]{%
+  \begin{tabular*}{\textwidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabular*}\par\vspace{1pt}%
 }
-
-\newcommand{\resumeSubheading}[4]{
-  \vspace{0.5pt}\item
-    \begin{tabular*}{0.99\textwidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
-      \textbf{#1} & #2 \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-2.5pt}
-}
-
-\newcommand{\resumeProjectHeading}[2]{
-  \vspace{0.5pt}\item
-    \begin{tabular*}{0.99\textwidth}[t]{@{}l@{\extracolsep{\fill}}r@{}}
-      \small#1 & \small#2 \\
-    \end{tabular*}\vspace{-2.5pt}
-}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, itemsep=0.5pt]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-3pt}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, label=\textbullet, itemsep=0pt, parsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2pt}}
 
 \begin{document}
 
-%---------- HEADER ----------
+%---------- CABECERA ----------
 \begin{center}
-  {\Huge\bfseries\scshape Pablo de la Torre Aragón}\\[2pt]
-  {\small Cádiz, Spain \enspace$|$\enspace +34 616 286 567 \enspace$|$\enspace
-  \href{mailto:pablodelatorrearagon@gmail.com}{pablodelatorrearagon@gmail.com}}\\[1.5pt]
-  {\small \href{https://linkedin.com/in/pablodlta}{linkedin.com/in/pablodlta} \enspace$|$\enspace
-  \href{https://github.com/pablodlta}{github.com/pablodlta} \enspace$|$\enspace
-  \href{https://pablodlta.github.io/portfolio}{Portfolio: pablodlta.github.io/portfolio}}
+  {\LARGE\bfseries Pablo de la Torre Aragón}\\[4pt]
+  {\small Cádiz \enspace·\enspace +34 616 286 567 \enspace·\enspace
+  \href{mailto:pablodelatorrearagon@gmail.com}{pablodelatorrearagon@gmail.com}}\\[2pt]
+  {\small \href{https://www.linkedin.com/in/pablodlta}{linkedin.com/in/pablodlta} \enspace·\enspace
+  \href{https://pablodlta.github.io/portfolio}{pablodlta.github.io/portfolio} \enspace·\enspace
+  \href{https://github.com/pablodlta}{github.com/pablodlta}}
 \end{center}
-\vspace{-6pt}
 
-%---------- EDUCACION ----------
-\section{Education}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Universidad de Cádiz, School of Engineering (ESI)}{Cádiz, Spain}
-      {B.S. in Industrial Design and Product Development Engineering}{Expected Graduation: July 2027}
-      \resumeItemListStart
-        \resumeItem{Status: Final Academic Year (60~ECTS remaining, completing Bachelor's Thesis \& core electives).}
-        \resumeItem{Continuing Education: Admitted into Master's Degree Program (Commencing Fall 2027 -- Returning Student).}
-        \resumeItem{Academic Appointments: GOAL Lab Curricular Practices (12~ECTS), SIC Lab Collaborator (3~ECTS), Extracurricular Internship (12~ECTS) $|$ Mechanical Engineering, Materials Science, Graphic Engineering.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+%---------- PERFIL ----------
+\section{Perfil}
+Estudiante de último curso del Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto en la Universidad de Cádiz. En el grupo de investigación GOAL desarrollo mi TFG: un compilador que construye piezas de SolidWorks a partir de una descripción en texto. Empecé en septiembre de 2026 sin experiencia en desarrollo de software y lo he sacado adelante sin escribir código a mano, dirigiendo agentes de IA con verificación independiente. Quiero aplicar este método en la ingeniería industrial para entrar en procesos que no conozco, aprenderlos y automatizar lo que se pueda comprobar.
 
-%---------- HABILIDADES TECNICAS ----------
-\section{Technical Skills}
- \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt]
-    \small{\item{
-     \textbf{3D CAD \& Surfacing:} SolidWorks (Parametric Assemblies \& Advanced Surfacing), CATIA V5 (Part Design, Assembly, GSD), AutoCAD 2D. \\
-     \textbf{DFM/DFA \& Tooling Design:} Plastic Injection Molding, High-Pressure Die Casting, Extrusion Blow Molding, Aluminum Extrusion, Deep Drawing, CNC Machining, Split-Die Tooling, Draft/Parting Optimization. \\
-     \textbf{Mechanisms \& Analysis:} Kinematic Hinges, Tolerance Stack-up (Worst-Case/RSS), GD\&T (ISO 1101 / ASME Y14.5), FEA Stress Analysis, Ashby Material Selection (CES EduPack), Life Cycle Assessment (SolidWorks Sustainability). \\
-     \textbf{Computational Hardware \& AI:} ParametriGraph Feature Graph IR (0.7.2-draft), Knowledge-Based Engineering (KBE), Model Context Protocol (MCP), L-Attributed Grammars, C\# .NET 4.8 COM STA Interop, Python, SolidWorks API, Local LLMs (Ollama / Qwen 2.5 Coder). \\
-     \textbf{Prototyping, CMF \& Testing:} FDM Rapid Prototyping (PLA, TPU Shore A80), CMF Callouts (VDI 3400, Ra Roughness), PVD DLC Coatings, Automotive Spray Finishing, Functional Ergonomic Validation. \\
-     \textbf{Standards \& Regulatory:} European CE Marking, Machinery Directive (2006/42/EC), Low Voltage Directive (2014/35/EU), EN ISO 12100 Risk Files, EN 71-3, FDA 21 CFR \S177.2600, ISO 3394 Palletization. \\
-     \textbf{Languages:} Spanish (Native), English (C1 -- Advanced Professional / Aptis Certified), French (A2 -- Pre-Intermediate), German (A1 -- Beginner).
-    }}
- \end{itemize}
- \vspace{-4pt}
+%---------- EXPERIENCIA ----------
+\section{Experiencia}
 
-%---------- EXPERIENCIA PROFESIONAL Y DE INVESTIGACIÓN ----------
-\section{Professional \& Research Experience}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Research Intern -- Automated CAD Synthesis \& KBE (GOAL Lab, TIC-259)}{Cádiz, Spain}
-      {Curricular Internship (12 ECTS) $|$ \href{https://tic259.uca.es/}{tic259.uca.es} -- Escuela Superior de Ingeniería (ESI)}{2026 -- 2027}
-      \resumeItemListStart
-        \resumeItem{Advancing Bachelor's Thesis research (ParametriGraph) on formal Feature Graph IR compilation, deterministic SolidWorks COM STA execution, and spatial B-Rep verification; co-authoring a Springer LNCS manuscript on L-attributed IR grammars.}
-      \resumeItemListEnd
+\entrada{Prácticas curriculares de investigación}{Puerto Real}
+  {Grupo GOAL (TIC-259), Escuela Superior de Ingeniería, Universidad de Cádiz}{2026 -- actualidad}
+\begin{itemize}
+  \item Desarrollo de mi TFG: un formato de texto que describe una pieza de SolidWorks operación a operación, un compilador que la construye en SolidWorks mediante su API y un descompilador que hace el camino inverso. Python y C\#.
+  \item Diseño del método de trabajo con agentes de IA (Claude Code, Gemini). Defino cada tarea y el criterio para darla por buena. Un agente hace el trabajo y otro independiente, a menudo de otro proveedor, lo revisa e intenta romperlo. Los fallos graves se reproducen antes de darlos por ciertos, y nada se integra sin pruebas y sin mi aprobación. Lo aplico también a la búsqueda bibliográfica y a la preparación de documentación científica.
+\end{itemize}
+\vspace{3pt}
 
-    \resumeSubheading
-      {Industrial Engineering Intern -- Technical Documentation \& CE Marking}{Cádiz, Spain}
-      {Extracurricular Industrial Internship (12 ECTS)}{Summer 2026}
-      \resumeItemListStart
-        \resumeItem{Validated regulatory compliance for production lines by authoring Technical Construction Files, Declarations of Conformity, and ISO manufacturing instructions under European Directives (2006/42/EC Machinery, 2014/35/EU LVD).}
-        \resumeItem{Mitigated mechanical and electrical hazards via comprehensive risk assessments (EN ISO 12100) and defined mandatory safety interlocks; accelerated factory-floor design sign-off across cross-functional engineering reviews.}
-      \resumeItemListEnd
+\entrada{Prácticas extracurriculares en ingeniería industrial}{Cádiz}
+  {CIVITAS Arquitectura y Urbanismo S.L.}{Junio -- septiembre de 2026}
+\begin{itemize}
+  \item Elaboración de expedientes de marcado CE para líneas de producción: expediente técnico, declaración CE de conformidad e instrucciones, según la Directiva de Máquinas 2006/42/CE y la Directiva de Baja Tensión 2014/35/UE.
+  \item Evaluación de riesgos mecánicos y eléctricos según EN ISO 12100 y definición de las medidas de seguridad, como enclavamientos.
+\end{itemize}
+\vspace{3pt}
 
-    \resumeSubheading
-      {Student Collaborator -- Docent Innovation (SIC Lab, TIC-145)}{Cádiz, Spain}
-      {Academic Research Collaboration (3 ECTS) $|$ \href{https://tic145.uca.es/}{tic145.uca.es} -- Escuela Superior de Ingeniería (ESI)}{2025 -- 2026}
-      \resumeItemListStart
-        \resumeItem{Spearheaded docent innovation in 1st-year ``Introducción a la Programación''; engineered interactive Jupyter Notebook coding exercises and authored environment setup guides ensuring seamless compilation for incoming cohorts.}
-      \resumeItemListEnd
-  \resumeSubHeadingListEnd
+\entrada{Alumno colaborador}{Puerto Real}
+  {Grupo SIC (TIC-145), Escuela Superior de Ingeniería, Universidad de Cádiz}{2025 -- 2026}
+\begin{itemize}
+  \item Preparación de ejercicios en Jupyter Notebook y guías de instalación del entorno para la asignatura de primer curso Introducción a la Programación.
+\end{itemize}
 
-%---------- PROYECTOS DE INGENIERIA ----------
-\section{Hardware \& Computational Engineering Projects}
-  \resumeSubHeadingListStart
+%---------- CHARLAS Y CURSOS ----------
+\section{Charlas y cursos}
+\begin{itemize}
+  \item \textbf{Conferencia invitada} «Inteligencia artificial en ingeniería: agentes LLM, aplicaciones reales y sus limitaciones». Escuela Superior de Ingeniería, Universidad de Cádiz, 4 de noviembre de 2026 (2 horas). Demostré mi TFG en directo.
+  \item \textbf{MOOC on AI for Sustainability, Core Curriculum} (16 horas). University of Luxembourg y Luxembourg AI Factory, diciembre de 2026.
+  \item \textbf{Seminario avanzado} «El enfoque de la resiliencia local y la justicia global» (3 ECTS, 75 horas). XII Escuela de Solidaridad, Universidad de Cádiz, curso 2025/2026.
+\end{itemize}
 
-    \resumeProjectHeading
-      {\textbf{ParametriGraph: Formal CAD Compiler, IR \& Spatial Comparator} $|$ \emph{SolidWorks, Python, C\#, MCP}}{2026 -- Present}
-      \resumeItemListStart
-        \resumeItem{Architected a dual-repo ecosystem (\href{https://github.com/pablodlta/parametrigraph-core}{parametrigraph-core} \& \href{https://github.com/pablodlta/parametrigraph-correccion}{parametrigraph-correccion}) with a formal Feature Graph IR (0.7.2-draft, 36 node types) validated via a two-pass L-attributed grammar rejecting 1,506/1,506 citation mutations with zero SolidWorks COM calls on invalid IR.}
-        \resumeItem{Eliminated COM threading deadlocks via an isolated C\# .NET 4.8 STA host service and document-quarantine safety protocol; verified across 4,400+ automated tests (2,589 Core + 404 C\# STA + 1,408 Comparator) and an 87-part SolidWorks corpus (87/87 snapshot v3.0 extractions, 54/68 geometry-mode rebuilds).}
-        \resumeItem{Built a descriptive spatial CAD comparator (CE-ESPACIAL-1 at $\delta = 10\,\mu$m, never deciding on volume alone) with 39/53 read-back B-Rep topology \& centroid matches within 10 $\mu$m and 0/192,810 undetected citation mutations.}
-      \resumeItemListEnd
+%---------- FORMACIÓN ----------
+\section{Formación}
+\entrada{Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto}{Puerto Real}
+  {Escuela Superior de Ingeniería, Universidad de Cádiz}{Finalización prevista: julio de 2027}
 
-    \resumeProjectHeading
-      {\textbf{AeroStream: Eco-Designed Modular Blender System} $|$ \emph{SolidWorks, DFM/DFA, LCA, GD\&T}}{2026}
-      \resumeItemListStart
-        \resumeItem{Reduced product carbon footprint by 42\% and eutrophication by 65\% by executing comparative LCAs in SolidWorks Sustainability and engineering a modular architecture using recyclable Tritan\texttrademark{} Renew and die-cast Al 6061-T6.}
-        \resumeItem{Enabled complete circular material recovery in $<$4 minutes by applying Design for Disassembly (DFD) with uniform reversible M4 fasteners; specified an injection PEEK drive core (250\textdegree{}C, VDI 3400 Ref 18) and PVD DLC blades ($>$2500 HV).}
-        \resumeItem{Delivered complete production package comprising 13 ISO/DIN manufacturing drawing sheets with comprehensive GD\&T, 110 mm P95 hand clearance ergonomics, and 100\% plastic-free molded cellulose packaging.}
-      \resumeItemListEnd
+%---------- PROYECTOS ----------
+\section{Proyectos académicos de diseño de producto}
+\begin{itemize}
+  \item \textbf{AeroStream} (2026). Batidora modular con ecodiseño: análisis de ciclo de vida, diseño para desmontaje y planos con GD\&T.
+  \item \textbf{Mampara modular} (2025). Perfil de aluminio extruido con bisagra integrada y tableros mecanizados por CNC.
+  \item \textbf{Koky} (2025). Envase de aluminio modelado con superficies en CATIA V5. Prototipos impresos para probar el agarre y la tapa.
+  \item \textbf{UCAchew} (2025). Juguete para perros: selección de material con diagramas de Ashby (CES EduPack).
+\end{itemize}
 
-    \resumeProjectHeading
-      {\textbf{Modular Flat-Pack Partition \& Telework Workstation} $|$ \emph{CATIA V5, SolidWorks, CNC, Extrusion}}{2025}
-      \resumeItemListStart
-        \resumeItem{Engineered a continuous 360\textdegree{} articulating acoustic partition by designing custom 6063-T6 aluminum hot extrusion profiles integrating both edge-capping geometry and precision barrel hinge housings with AISI 304 stainless steel pins (h7 slip fit).}
-        \resumeItem{Optimized load distribution for drop-and-lock cantilever desks via 5-axis CNC-milled keyhole matrix arrays in 15 mm Birch Plywood ($\pm$0.2 mm fit, 63\textdegree{} brace); designed 5-layer flat-pack carton kit conforming to EPAL 1 standards with zero overhang.}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{Koky: Luxury Cosmetic Packaging \& Dispenser Ecosystem} $|$ \emph{CATIA V5 (GSD), Deep Drawing, CMF}}{2025}
-      \resumeItemListStart
-        \resumeItem{Engineered a premium 150 ml packaging ecosystem featuring a 0.8 mm wall deep-drawn Al 6061-T6 canister with dual helical grip sweeps modeled in CATIA V5 Generative Shape Design (GSD).}
-        \resumeItem{Validated threadless friction-fit cap retention by fabricating 1:1 functional PLA FDM prototypes with automotive metallic enamel; achieved 84 units/layer with 0\% overhang on EPAL pallets (ISO 3394, -18\% transport volume).}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{UCAchew: Biomechanical Canine Toy \& Material Analysis} $|$ \emph{Ashby Selection, Blow Molding, TPU}}{2025}
-      \resumeItemListStart
-        \resumeItem{Eliminated structural failure and canine dental injury hazards under 235--328 PSI mastication loads by conducting Ashby multi-objective screening to select Aliphatic Ether TPU (Shore A80, 45 MPa tensile strength, $>$85 kN/m tear resistance).}
-        \resumeItem{Optimized split-die extrusion blow molding tooling by engineering a uniform 5.0 mm wall hollow cavity with calibrated pinch-off zones and draft angles, certified to EN 71-3 heavy metal migration and FDA 21 CFR \S177.2600.}
-      \resumeItemListEnd
-
-  \resumeSubHeadingListEnd
+%---------- COMPETENCIAS ----------
+\section{Competencias}
+\begin{itemize}[label={}, leftmargin=0pt, itemsep=2pt]
+  \item \textbf{CAD:} SolidWorks, CATIA V5 (Part Design, Assembly Design, Generative Shape Design, Drafting), AutoCAD.
+  \item \textbf{Ingeniería de producto:} tolerancias y GD\&T, selección de materiales, análisis de ciclo de vida, impresión 3D.
+  \item \textbf{Normativa:} marcado CE, Directiva de Máquinas 2006/42/CE, Directiva de Baja Tensión 2014/35/UE, EN ISO 12100.
+  \item \textbf{Programación e IA:} Python, C\#, API de SolidWorks, agentes de IA para desarrollo (Claude Code, Gemini), MCP, modelos locales con Ollama.
+  \item \textbf{Idiomas:} español (nativo), inglés (C1, Aptis).
+\end{itemize}
 
 \end{document}

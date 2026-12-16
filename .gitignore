@@ -1,6 +1,10 @@
 node_modules/
 *.pdf
 !assets/Pablo_de_la_Torre_CV.pdf
+!assets/Pablo_de_la_Torre_CV_EN.pdf
 __pycache__/
 extract_assets.py
 optimize_images.py
+*.aux
+*.log
+*.out
