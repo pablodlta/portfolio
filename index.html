@@ -198,12 +198,6 @@
       .pipeline-notes { grid-template-columns: 1fr; }
     }
 
-    .parts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 40px; margin: 0; }
-    .parts div { min-width: 0; }
-    .parts dt { font-weight: 500; }
-    .parts dd { margin: 4px 0 0; color: var(--muted); }
-    @media (max-width: 720px) { .parts { grid-template-columns: 1fr; } }
-
     .note {
       margin-top: 32px; padding: 16px 20px;
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
@@ -214,8 +208,6 @@
     .steps { margin: 24px 0; padding-left: 24px; }
     .steps li { margin-bottom: 12px; padding-left: 4px; }
     .steps li::marker { color: var(--muted); }
-    .subhead { margin: 40px 0 20px; }
-    .after-parts { margin-top: 32px; }
 
     /* Experiencia */
     .jobs { list-style: none; margin: 0; padding: 0; }
@@ -275,19 +267,19 @@
       <a class="home" href="#main">Pablo de la Torre Aragón</a>
       <nav aria-label="Secciones">
         <ul class="nav-links">
-          <li><a href="#tfg">TFG</a></li>
-          <li><a href="#metodo">Método</a></li>
           <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#tfg">TFG</a></li>
           <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#metodo">Método</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
         <details class="nav-menu">
           <summary>Menú</summary>
           <ul>
-            <li><a href="#tfg">TFG</a></li>
-            <li><a href="#metodo">Método</a></li>
             <li><a href="#experiencia">Experiencia</a></li>
+            <li><a href="#tfg">TFG</a></li>
             <li><a href="#proyectos">Proyectos</a></li>
+            <li><a href="#metodo">Método</a></li>
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </details>
@@ -300,7 +292,7 @@
       <div class="wrap">
         <h1>Pablo de la Torre Aragón</h1>
         <div class="prose">
-          <p class="lead">Estudiante de último curso de Ingeniería en Diseño Industrial y Desarrollo del Producto en la Universidad de Cádiz. Colaboro con el grupo de investigación <a href="https://tic259.uca.es/">GOAL</a>, donde se me ha encargado desarrollar un compilador que construye piezas de SolidWorks a partir de una descripción en texto.</p>
+          <p class="lead">Estudiante de último curso de Ingeniería en Diseño Industrial y Desarrollo del Producto en la Universidad de Cádiz. Colaboro con el grupo de investigación <a href="https://tic259.uca.es/" target="_blank" rel="noopener">Graphical Methods, Optimization and Learning</a> (GOAL), donde se me ha encargado desarrollar un compilador que construye piezas de SolidWorks a partir de una descripción en texto.</p>
           <p class="muted">Empecé en septiembre de 2026 sin experiencia en desarrollo de software y no escribo el código a mano: dirijo agentes de IA y compruebo cada resultado. Quiero llevar este método a la ingeniería industrial para entrar en procesos que no conozco, aprenderlos y automatizar lo que se pueda comprobar.</p>
         </div>
         <div class="actions">
@@ -310,11 +302,70 @@
       </div>
     </section>
 
+    <section id="experiencia">
+      <div class="wrap">
+        <h2>Experiencia profesional</h2>
+        <ul class="jobs">
+          <li>
+            <div class="when">2026 – actualidad</div>
+            <div>
+              <h3>Prácticas curriculares</h3>
+              <p class="org">Grupo de investigación <a href="https://tic259.uca.es/" target="_blank" rel="noopener">Graphical Methods, Optimization and Learning</a> (GOAL, TIC-259), Escuela Superior de Ingeniería, Universidad de Cádiz</p>
+              <ul>
+                <li>Desarrollo de mi TFG en Python y C#: un compilador y un descompilador de piezas de SolidWorks.</li>
+                <li>Diseño del método de trabajo con agentes de IA que uso en el proyecto.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">Jun. – sept. de 2026</div>
+            <div>
+              <h3>Prácticas extracurriculares</h3>
+              <p class="org">CIVITAS Arquitectura y Urbanismo S.L., Cádiz</p>
+              <ul>
+                <li>Expedientes de marcado CE para líneas de producción: expediente técnico, declaración CE de conformidad e instrucciones, según la Directiva de Máquinas 2006/42/CE y la Directiva de Baja Tensión 2014/35/UE.</li>
+                <li>Evaluación de riesgos mecánicos y eléctricos según EN ISO 12100 y definición de las medidas de seguridad, como enclavamientos.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="investigacion">
+      <div class="wrap">
+        <h2>Experiencia investigadora</h2>
+        <ul class="jobs">
+          <li>
+            <div class="when">Noviembre de 2026</div>
+            <div>
+              <h3>Conferencia invitada sobre IA</h3>
+              <p class="org">Escuela Superior de Ingeniería, Universidad de Cádiz</p>
+              <ul>
+                <li>«Inteligencia artificial en ingeniería: agentes LLM, aplicaciones reales y sus limitaciones». El 4 de noviembre, dos horas, dentro de las Actividades de Orientación Académica y Profesional de la Escuela.</li>
+                <li>La di a alumnos de 4.º curso de Ingeniería Informática.</li>
+              </ul>
+            </div>
+          </li>
+          <li>
+            <div class="when">2024 – 2026</div>
+            <div>
+              <h3>Alumno colaborador</h3>
+              <p class="org">Grupo de investigación <a href="https://produccioncientifica.uca.es/grupos/7915/detalle" target="_blank" rel="noopener">Sistemas Inteligentes de Computación</a> (SIC, TIC-145), Escuela Superior de Ingeniería, Universidad de Cádiz</p>
+              <ul>
+                <li>Ejercicios en Jupyter Notebook y guías de instalación del entorno para la asignatura de primer curso Introducción a la Programación.</li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
     <section id="tfg">
       <div class="wrap">
         <h2>Trabajo fin de grado</h2>
         <div class="prose">
-          <p>Una pieza de SolidWorks se construye con una secuencia de operaciones: croquis, extrusiones, revoluciones, cortes y redondeos. Mi TFG escribe esa secuencia en un formato de texto, una representación intermedia (IR), que un programa puede leer, comprobar y generar. La IA me ayuda a construir la herramienta, pero la herramienta no usa IA: la misma descripción tiene que dar siempre la misma pieza.</p>
+          <p>Una pieza de SolidWorks se construye con una secuencia de operaciones: croquis, extrusiones, cortes y redondeos. Mi TFG escribe esa secuencia en un formato de texto, una representación intermedia (IR). Un compilador construye la pieza a partir del IR y un descompilador hace el camino inverso. La IA me ayuda a construir la herramienta, pero la herramienta no usa IA: la misma descripción da siempre la misma pieza. Entre sus posibles aplicaciones futuras está un comparador que contrasta la pieza de un alumno con la del profesor (geometría, topología, operaciones y croquis) y señala en qué se diferencian.</p>
         </div>
 
         <figure class="pipeline" aria-label="Del modelo de SolidWorks al IR y de vuelta a SolidWorks">
@@ -329,156 +380,7 @@
           </figcaption>
         </figure>
 
-        <dl class="parts">
-          <div>
-            <dt>Representación intermedia</dt>
-            <dd>Describe la pieza operación a operación, con sus parámetros y las referencias entre operaciones.</dd>
-          </div>
-          <div>
-            <dt>Compilador</dt>
-            <dd>Lee el IR y construye la pieza en SolidWorks. Está hecho en Python, con un servicio en C# (.NET) que controla SolidWorks mediante su API COM.</dd>
-          </div>
-          <div>
-            <dt>Descompilador</dt>
-            <dd>Abre una pieza existente, lee su árbol de operaciones y escribe su IR.</dd>
-          </div>
-          <div>
-            <dt>Aplicaciones</dt>
-            <dd>La primera en la que trabajo es un comparador entre la pieza de un alumno y la del profesor. Compara la geometría, la topología, las operaciones y los croquis, empareja los elementos de una pieza con los de la otra y señala en qué se diferencian. Lo pruebo con piezas de nivel de examen.</dd>
-          </div>
-        </dl>
-
         <p class="note">El código del TFG es privado. Puedo enseñarlo funcionando en una entrevista.</p>
-      </div>
-    </section>
-
-    <section id="metodo">
-      <div class="wrap">
-        <h2>Cómo trabajo con IA</h2>
-        <div class="prose">
-          <p>Un agente de IA es un programa basado en un modelo de lenguaje, como Claude o Gemini, que recibe una tarea y la hace por su cuenta. Trato a estos agentes como un equipo que produce mucho y que se equivoca con mucha seguridad. Por eso no acepto nada que no se haya comprobado. No empecé así: cada regla salió de un fallo concreto.</p>
-          <p>En septiembre de 2026 pedía a la IA que generara la pieza directamente. Una placa salía bien, pero un eje salía diez veces más grande y una brida, con las posiciones mal. Decidí que la IA no haría la pieza, sino un compilador determinista, cuyo resultado sí se puede comprobar. En octubre repartí el trabajo entre agentes de distintos proveedores. Sus informes decían «certificado» y mis comprobaciones a mano no coincidían. En noviembre puse las reglas por escrito, y así trabajo desde entonces:</p>
-          <ol class="steps">
-            <li><strong>Encargo.</strong> Antes de cada tarea defino qué hay que hacer y con qué criterio se da por buena.</li>
-            <li><strong>Autor.</strong> Un agente hace el trabajo en una sesión propia, separada de la del revisor.</li>
-            <li><strong>Revisión independiente.</strong> Otro agente lo revisa e intenta romperlo. No ha visto cómo se hizo el trabajo y a menudo es de otro proveedor.</li>
-            <li><strong>Comprobación.</strong> También desconfío del revisor: cada fallo grave que señala se reproduce en una ejecución real antes de darlo por cierto.</li>
-            <li><strong>Decisión.</strong> Nadie acepta su propio trabajo. Si tras tres rondas de revisión y corrección no hay acuerdo, decido yo. Nada se integra en el proyecto sin pruebas y sin mi aprobación.</li>
-          </ol>
-        </div>
-
-        <h3 class="subhead">Principios del método</h3>
-        <dl class="parts">
-          <div>
-            <dt>El criterio no se mueve</dt>
-            <dd>Se fija antes de medir. No se bajan tolerancias ni se quitan los casos difíciles para que algo pase. Si un criterio no se cumple, no se reinterpreta: lo decido yo.</dd>
-          </div>
-          <div>
-            <dt>Arreglar la causa</dt>
-            <dd>Cuando el mismo tipo de fallo aparece varias veces, dejo de pedir arreglos caso a caso y pido una propiedad que se compruebe sobre todas las piezas.</dd>
-          </div>
-          <div>
-            <dt>Separar lo comprobado de lo supuesto</dt>
-            <dd>Al investigar la API de SolidWorks, cada dato se marcó como documentado, comprobado o inferido. Lo que falla también se cuenta como resultado.</dd>
-          </div>
-          <div>
-            <dt>Todo por escrito</dt>
-            <dd>Cada tarea deja por escrito el encargo, la entrega, la revisión y la reproducción de los fallos. Las decisiones van numeradas. Cada noche queda un traspaso para que la sesión de IA del día siguiente empiece sabiendo lo que hay.</dd>
-          </div>
-          <div>
-            <dt>Medir el método</dt>
-            <dd>Apunto quién hace cada tarea, quién la revisa, qué encuentra y lo que cuesta, y ajusto la forma de trabajar. Con pocos casos, lo trato como una observación y no como una medida.</dd>
-          </div>
-          <div>
-            <dt>Proporción y seguridad</dt>
-            <dd>La revisión es más profunda cuanto mayor es el riesgo: revisarlo todo con el máximo rigor es contraproducente. Nada se borra: lo que sobra va a una papelera con un registro de su contenido.</dd>
-          </div>
-        </dl>
-
-        <div class="prose">
-          <p class="after-parts">He aplicado el mismo método a la búsqueda bibliográfica y a la preparación de documentación científica. Solo se cita lo que alguien ha leído entero, y cada afirmación lleva su fuente. Un agente de otro proveedor, que no ha visto cómo se escribió, la revisa como lo haría un revisor externo.</p>
-          <p>El método no supone que la IA acierte; existe porque se equivoca. Tiene un coste en documentación y en uso de los modelos, por ello trabajo buscando la optimización del flujo. Con él he sacado adelante un proyecto de software sin escribir código a mano y sin conocer antes la API de SolidWorks. En una empresa quiero hacer lo mismo: entrar en un proceso que no conozco, aprenderlo y automatizar las partes cuyo resultado se puede comprobar.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="experiencia">
-      <div class="wrap">
-        <h2>Experiencia</h2>
-        <ul class="jobs">
-          <li>
-            <div class="when">Noviembre de 2026</div>
-            <div>
-              <h3>Conferencia invitada sobre IA</h3>
-              <p class="org">Escuela Superior de Ingeniería, Universidad de Cádiz</p>
-              <ul>
-                <li>«Inteligencia artificial en ingeniería: agentes LLM, aplicaciones reales y sus limitaciones». El 4 de noviembre, dos horas, dentro de las Actividades de Orientación Académica y Profesional de la Escuela.</li>
-                <li>Presenté como caso práctico el desarrollo de mi TFG con agentes de IA, con una demostración en directo del compilador y del comparador. Aconsejé comprobar lo que dice la IA, y parar, recapitular y documentar.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <div class="when">2026 – actualidad</div>
-            <div>
-              <h3>Prácticas curriculares de investigación</h3>
-              <p class="org">Grupo <a href="https://tic259.uca.es/">GOAL</a> (TIC-259), Escuela Superior de Ingeniería, Universidad de Cádiz</p>
-              <ul>
-                <li>Desarrollo de mi TFG: un compilador y un descompilador de piezas de SolidWorks.</li>
-                <li>Diseño del método de trabajo con agentes de IA que uso en el proyecto.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <div class="when">Jun. – sept. de 2026</div>
-            <div>
-              <h3>Prácticas extracurriculares en ingeniería industrial</h3>
-              <p class="org">CIVITAS Arquitectura y Urbanismo S.L., Cádiz</p>
-              <ul>
-                <li>Expedientes de marcado CE para líneas de producción: expediente técnico, declaración CE de conformidad e instrucciones, según la Directiva de Máquinas 2006/42/CE y la Directiva de Baja Tensión 2014/35/UE.</li>
-                <li>Evaluación de riesgos mecánicos y eléctricos según EN ISO 12100 y definición de las medidas de seguridad, como enclavamientos.</li>
-              </ul>
-            </div>
-          </li>
-          <li>
-            <div class="when">2025 – 2026</div>
-            <div>
-              <h3>Alumno colaborador</h3>
-              <p class="org">Grupo SIC (TIC-145), Escuela Superior de Ingeniería, Universidad de Cádiz</p>
-              <ul>
-                <li>Ejercicios en Jupyter Notebook y guías de instalación del entorno para la asignatura de primer curso Introducción a la Programación.</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="formacion">
-      <div class="wrap">
-        <h2>Formación</h2>
-        <ul class="jobs">
-          <li>
-            <div class="when">Previsto: julio de 2027</div>
-            <div>
-              <h3>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</h3>
-              <p class="org">Escuela Superior de Ingeniería, Universidad de Cádiz, último curso</p>
-            </div>
-          </li>
-          <li>
-            <div class="when">Diciembre de 2026</div>
-            <div>
-              <h3>MOOC on AI for Sustainability, Core Curriculum</h3>
-              <p class="org">University of Luxembourg y Luxembourg AI Factory, 16 horas</p>
-            </div>
-          </li>
-          <li>
-            <div class="when">2025 – 2026</div>
-            <div>
-              <h3>Seminario avanzado «El enfoque de la resiliencia local y la justicia global»</h3>
-              <p class="org">XII Escuela de Solidaridad, Universidad de Cádiz, 75 horas (3 ECTS)</p>
-            </div>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -514,6 +416,25 @@
       </div>
     </section>
 
+    <section id="metodo">
+      <div class="wrap">
+        <h2>Cómo trabajo con IA</h2>
+        <div class="prose">
+          <p>Un agente de IA es un programa basado en un modelo de lenguaje, como Claude o Gemini, que recibe una tarea y la hace por su cuenta. Trato a estos agentes como un equipo que produce mucho y que se equivoca con mucha seguridad, así que no acepto nada que no se haya comprobado. Cada regla salió de un fallo concreto: cuando pedía a la IA la pieza directamente, un eje salía diez veces más grande. Por eso la IA no hace la pieza, sino un compilador cuyo resultado se puede comprobar.</p>
+          <ol class="steps">
+            <li><strong>Encargo.</strong> Defino la tarea y el criterio para darla por buena.</li>
+            <li><strong>Autor.</strong> Un agente hace el trabajo.</li>
+            <li><strong>Revisión independiente.</strong> Otro agente, que no ha visto cómo se hizo y a menudo es de otro proveedor, lo revisa e intenta romperlo.</li>
+            <li><strong>Comprobación.</strong> Cada fallo grave que señala el revisor se reproduce antes de darlo por cierto.</li>
+            <li><strong>Decisión.</strong> Nadie acepta su propio trabajo, y nada se integra sin pruebas y sin mi aprobación.</li>
+          </ol>
+          <p>Cada proyecto tiene su fase de adaptación de la arquitectura: antes de empezar, ajusto los papeles de los agentes, las revisiones y las comprobaciones a lo que pide el trabajo. El criterio se fija antes de medir y no se mueve, y todo queda por escrito.</p>
+          <p>He aplicado el mismo método a la búsqueda bibliográfica y a la preparación de documentación científica: solo se cita lo que alguien ha leído entero y cada afirmación lleva su fuente.</p>
+          <p>El método no supone que la IA acierte; existe porque se equivoca. Tiene un coste en documentación y en uso de los modelos, por ello trabajo buscando la optimización del flujo. Con él he sacado adelante un proyecto de software sin escribir código a mano y sin conocer antes la API de SolidWorks.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="competencias">
       <div class="wrap">
         <h2>Competencias</h2>
@@ -522,8 +443,37 @@
           <div><dt>Ingeniería de producto</dt><dd>Tolerancias y GD&amp;T, selección de materiales, análisis de ciclo de vida, impresión 3D</dd></div>
           <div><dt>Normativa</dt><dd>Marcado CE, Directiva de Máquinas 2006/42/CE, Directiva de Baja Tensión 2014/35/UE, EN ISO 12100</dd></div>
           <div><dt>Programación e IA</dt><dd>Python, C#, API de SolidWorks, agentes de IA para desarrollo (Claude Code, Gemini), MCP, modelos locales con Ollama</dd></div>
-          <div><dt>Idiomas</dt><dd>Español (nativo), inglés (C1, Aptis)</dd></div>
+          <div><dt>Idiomas</dt><dd>Español (nativo), inglés (C1)</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section id="formacion">
+      <div class="wrap">
+        <h2>Formación</h2>
+        <ul class="jobs">
+          <li>
+            <div class="when">Previsto: julio de 2027</div>
+            <div>
+              <h3>Grado en Ingeniería en Diseño Industrial y Desarrollo del Producto</h3>
+              <p class="org">Escuela Superior de Ingeniería, Universidad de Cádiz, último curso</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">Diciembre de 2026</div>
+            <div>
+              <h3>MOOC on AI for Sustainability, Core Curriculum</h3>
+              <p class="org">University of Luxembourg y Luxembourg AI Factory, 16 horas</p>
+            </div>
+          </li>
+          <li>
+            <div class="when">2025 – 2026</div>
+            <div>
+              <h3>Seminario avanzado «El enfoque de la resiliencia local y la justicia global»</h3>
+              <p class="org">XII Escuela de Solidaridad, Universidad de Cádiz, 75 horas (3 ECTS)</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 
